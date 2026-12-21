@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أبو سعد · لوحة التحكم الشخصية</title>
-<meta name="description" content="لوحة أبو سعد الشخصية — مواقيت الصلاة، القرآن الكريم، الأذكار، المسبحة، المهام والتقويم، والبث المباشر في مكان واحد.">
+<meta name="description" content="لوحة أبو سعد الشخصية — مواقيت الصلاة، القرآن الكريم، الأذكار، المسبحة، والبث المباشر في مكان واحد.">
 <meta property="og:title" content="أبو سعد · لوحة التحكم الشخصية">
-<meta property="og:description" content="مواقيت الصلاة، القرآن الكريم، الأذكار، المهام والتقويم — في لوحة واحدة أنيقة.">
+<meta property="og:description" content="مواقيت الصلاة، القرآن الكريم، الأذكار، المسبحة — في لوحة واحدة أنيقة.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#141312">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,9 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.aladhan.com">
 <!-- تحميل الخطوط بدون حجب الرسم الأول: تُطبق فور جهوزها والنص يظهر فورًا بخط النظام -->
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Tajawal:wght@400;500;700&family=Space+Mono:wght@400;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
   html, body { margin:0; background:#141312; overflow-x:hidden; }
   html { -webkit-text-size-adjust:100%; }
@@ -42,10 +41,10 @@
   .shell { max-width:1180px; margin:0 auto; background:#1A1917; padding:24px; border-radius:30px; box-shadow:0 40px 90px -50px rgba(0,0,0,0.8); }
 
   #app { display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
-    grid-template-areas:'hero hero time time' 'hero hero adhkar adhkar' 'prayer prayer prayer prayer' 'planner planner planner planner' 'quran quran quran quran' 'live live live live' 'tasbih tasbih tasbih tasbih' 'about about about about' 'social social social social'; }
+    grid-template-areas:'hero hero time time' 'hero hero adhkar adhkar' 'prayer prayer prayer prayer' 'quran quran quran quran' 'live live live live' 'tasbih tasbih tasbih tasbih' 'about about about about' 'social social social social'; }
   @media (max-width:820px){
     #app { grid-template-columns:repeat(2,1fr);
-      grid-template-areas:'hero hero' 'prayer prayer' 'time time' 'adhkar adhkar' 'planner planner' 'quran quran' 'live live' 'tasbih tasbih' 'about about' 'social social'; }
+      grid-template-areas:'hero hero' 'prayer prayer' 'time time' 'adhkar adhkar' 'quran quran' 'live live' 'tasbih tasbih' 'about about' 'social social'; }
     #hero-name { font-size:40px !important; }
     .shell { padding:16px !important; border-radius:22px !important; }
     .quran-book { flex-direction:column; max-width:100%; }
@@ -53,7 +52,7 @@
   }
   @media (max-width:520px){
     #app { grid-template-columns:1fr;
-      grid-template-areas:'hero' 'prayer' 'time' 'adhkar' 'planner' 'quran' 'live' 'tasbih' 'about' 'social'; }
+      grid-template-areas:'hero' 'prayer' 'time' 'adhkar' 'quran' 'live' 'tasbih' 'about' 'social'; }
     #hero-name { font-size:36px !important; }
     #social-row { flex-direction:column; align-items:center; }
     .clock-wrap { max-width:280px; }
@@ -250,281 +249,7 @@
   #about .about-sign .name { font-family:'Aref Ruqaa',serif; font-weight:700; font-size:22px; color:#E4C687; }
   #about .about-sign .dot { width:6px; height:6px; border-radius:50%; background:#C9A96A; box-shadow:0 0 8px rgba(201,169,106,0.6); }
 
-  /* ===== TASKS APP — إعادة تصميم كاملة (Material 3 + Apple touch) ===== */
-  /* min-width:0 يمنع محتوى التطبيق من توسيع خانة الشبكة خارج عرض الشاشة */
-  #planner { grid-area:planner; padding:0; border:none; background:transparent; box-shadow:none; min-width:0; }
-  .ta { --pri:#A5793A; --pri-deep:#6E4A18; --pri-soft:rgba(165,121,58,0.13); --ok:#3E8E2E; --warn:#D98324; --danger:#B03A34;
-    --bg:#F3EDE2; --surface:#FFFDF8; --surface2:#F7F1E6; --text:#2A2418; --muted:#7A6A52; --faint:#A8977B; --border:#E6DBC7;
-    --shadow:0 6px 22px -10px rgba(74,52,20,0.20); --shadow-sm:0 2px 8px -3px rgba(74,52,20,0.14);
-    --p-urgent:#EF4444; --p-high:#F59E0B; --p-med:#EAB308; --p-low:#22C55E;
-    position:relative; height:clamp(600px,86vh,820px); border-radius:26px; overflow:hidden;
-    background:var(--bg); color:var(--text); display:flex; flex-direction:column;
-    font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif; box-shadow:0 30px 60px -34px rgba(0,0,0,0.7); isolation:isolate; }
-  .ta[data-theme="dark"] { --pri:#C9A96A; --pri-deep:#8A5F22; --pri-soft:rgba(201,169,106,0.18); --ok:#4FAE58; --warn:#E0A040; --danger:#D6584E;
-    --bg:#0A1710; --surface:#122018; --surface2:#18291F; --text:#F1EEE6; --muted:#9DB0A2; --faint:#6E8074; --border:#22392C;
-    --shadow:0 10px 30px -12px rgba(0,0,0,0.75); --shadow-sm:0 3px 10px -4px rgba(0,0,0,0.6); }
-  .ta * { box-sizing:border-box; }
-  .ta .msr { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; font-feature-settings:'liga'; -webkit-font-feature-settings:'liga'; font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24; user-select:none; }
-  .ta .msr.fill { font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24; }
-  .ta.no-icons .msr { display:none; }
-
-  .ta-body { flex:1; min-width:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
-  .ta-view { display:none; min-width:0; padding:20px 16px 26px; animation:taFade .32s cubic-bezier(.22,.61,.36,1); }
-  .ta-view.on { display:block; }
-  @keyframes taFade { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
-
-  /* Header / greeting */
-  .ta-hd { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
-  .ta-hd .greet { font-size:14px; color:var(--muted); font-weight:600; }
-  .ta-hd .name { font-size:24px; font-weight:800; color:var(--text); line-height:1.25; margin-top:2px; }
-  .ta-hd .date { font-size:12.5px; color:var(--faint); margin-top:3px; }
-  .ta-hd .hd-btns { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-  .ta-hd .th-btn { width:44px; height:44px; border-radius:14px; background:var(--surface); border:1px solid var(--border); color:var(--muted); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-sm); flex-shrink:0; }
-  .ta-hd .th-btn:active { transform:scale(.92); }
-
-  /* Hero progress card */
-  .ta-hero { background:radial-gradient(circle at 85% -20%,rgba(201,169,106,0.28),transparent 55%),linear-gradient(150deg,#0E3B24,#082516); border-radius:22px; padding:20px; color:#F5E9CE; display:flex; align-items:center; gap:18px; box-shadow:0 16px 34px -16px rgba(10,40,25,0.75); margin-bottom:16px; position:relative; overflow:hidden; }
-  .ta-hero::after { content:''; position:absolute; top:-40%; left:-10%; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,0.09); }
-  .ta-ring { position:relative; width:78px; height:78px; flex-shrink:0; }
-  .ta-ring svg { transform:rotate(-90deg); }
-  .ta-ring .pct { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; }
-  .ta-hero .h-txt { flex:1; min-width:0; }
-  .ta-hero .h-title { font-size:16px; font-weight:800; }
-  .ta-hero .h-sub { font-size:13px; opacity:.9; margin-top:3px; line-height:1.6; }
-
-  /* Stat cards */
-  .ta-stats-row { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:22px; }
-  .ta-stat { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:14px; box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:11px; }
-  .ta-stat .ic { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .ta-stat .ic .msr { font-size:22px; }
-  .ta-stat .v { font-size:21px; font-weight:800; line-height:1; }
-  .ta-stat .l { font-size:11.5px; color:var(--muted); margin-top:3px; }
-
-  /* Section */
-  .ta-sec { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); margin-bottom:11px; }
-  .ta-sec-h { display:flex; align-items:center; justify-content:space-between; margin:0; padding:11px 15px 8px; }
-  .ta-sec-h .t { font-size:12.5px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:6px; }
-  .ta-sec-h .t .msr { font-size:16px; }
-  .ta-sec-h .c { font-size:11.5px; font-weight:700; color:var(--faint); background:transparent; border:none; padding:0; }
-  .ta-empty { text-align:center; color:var(--faint); font-size:13px; padding:14px 12px; background:transparent; border:none; border-top:1px solid var(--border); }
-
-  /* Task card */
-  .ta-card { position:relative; background:var(--surface); border:none; border-top:1px solid var(--border); border-radius:0; box-shadow:none; margin:0; overflow:hidden; }
-  .ta-card-in { display:flex; align-items:flex-start; gap:11px; padding:11px 15px; cursor:pointer; position:relative; z-index:1; background:var(--surface); transition:transform .25s cubic-bezier(.4,0,.2,1); }
-  .ta-card .pbar { position:absolute; top:0; bottom:0; right:0; width:3px; z-index:2; }
-  .ta-chk { width:22px; height:22px; border-radius:50%; border:2px solid var(--faint); flex-shrink:0; position:relative; cursor:pointer; margin-top:1px; transition:border-color .2s, background .2s; }
-  .ta-chk::after { content:''; position:absolute; inset:-9px; }
-  .ta-chk .msr { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; opacity:0; transform:scale(.4); transition:opacity .2s, transform .3s cubic-bezier(.34,1.56,.64,1); }
-  .ta-card.done .ta-chk { background:var(--ok); border-color:var(--ok); }
-  .ta-card.done .ta-chk .msr { opacity:1; transform:scale(1); }
-  .ta-card.completing .ta-chk { animation:taPop .4s ease; }
-  @keyframes taPop { 0%{transform:scale(1);} 40%{transform:scale(1.35);} 100%{transform:scale(1);} }
-  .ta-card.leaving { animation:taLeave .38s cubic-bezier(.4,0,.2,1) forwards; }
-  @keyframes taLeave { to { opacity:0; transform:translateX(-40px); max-height:0; margin:0; } }
-  .ta-body-c { flex:1; min-width:0; }
-  .ta-title { font-size:14.5px; font-weight:700; color:var(--text); line-height:1.45; word-break:break-word; }
-  .ta-card.done .ta-title { color:var(--faint); text-decoration:line-through; }
-  .ta-desc { font-size:11.5px; color:var(--muted); margin-top:1px; line-height:1.5; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; }
-  .ta-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; width:100%; margin-top:7px; }
-  .ta-chip { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 9px; border-radius:20px; }
-  .ta-chip .msr { font-size:14px; }
-  .ta-time { display:inline-flex; align-items:center; gap:3px; font-size:11px; color:var(--muted); font-weight:700; }
-  .ta-time .msr { font-size:14px; }
-  .ta-time.overdue { color:var(--danger); }
-  .ta-pdot { display:none; }
-  .ta-opts { width:30px; height:30px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--faint); cursor:pointer; flex-shrink:0; margin-top:-2px; }
-  .ta-opts:active { background:var(--surface2); }
-  /* Swipe actions on task rows */
-  .ta-swipe-bg { position:absolute; inset:0; z-index:0; pointer-events:none; background:var(--surface2); }
-  .ta-swipe-bg .sw { position:absolute; top:0; bottom:0; display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; opacity:0; transition:opacity .14s; }
-  .ta-swipe-bg .sw .msr { font-size:21px; }
-  .ta-swipe-bg .sw-a { left:18px; color:var(--ok); }
-  .ta-swipe-bg .sw-b { right:18px; color:var(--warn); }
-  .ta-card.sw-r .sw-a, .ta-card.sw-l .sw-b { opacity:1; }
-  .ta-card.swiping .ta-card-in { transition:none; }
-  .ta-sec.collapsed .ta-sec-b { display:none; }
-  .ta-sec-h.tap { cursor:pointer; }
-  .ta-sec-h .cx { display:flex; align-items:center; gap:6px; }
-  .ta-sec-h .cx .msr { font-size:18px; color:var(--faint); transition:transform .25s; }
-  .ta-sec.collapsed .ta-sec-h .cx .msr { transform:rotate(90deg); }
-
-  /* Smart quick-add */
-  .ta-qa { background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow-sm); padding:2px 10px 2px 6px; margin-bottom:11px; transition:border-color .2s, box-shadow .2s, padding .2s; }
-  .ta-qa.focus { border-color:var(--pri); box-shadow:0 0 0 3px var(--pri-soft); padding-bottom:6px; }
-  .ta-qa-row { display:flex; align-items:center; gap:8px; }
-  .ta-qa-row .lead { color:var(--pri); display:flex; align-items:center; flex-shrink:0; }
-  .ta-qa-row .lead .msr { font-size:20px; }
-  .ta-qa-in { flex:1; min-width:0; border:none; background:transparent; outline:none; font-family:inherit; font-size:16px; color:var(--text); padding:12px 0; }
-  .ta-qa-in::placeholder { color:var(--faint); font-size:13.5px; }
-  .ta-qa-go { width:38px; height:38px; border-radius:13px; border:none; background:linear-gradient(150deg,#B2833F,#6E4A18); color:#FFF6E4; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; opacity:.35; pointer-events:none; transition:opacity .2s, transform .2s; }
-  .ta-qa-go .msr { font-size:21px; }
-  .ta-qa-go.on { opacity:1; pointer-events:auto; }
-  .ta-qa-go:active { transform:scale(.9); }
-  .ta-qa-pv { display:flex; gap:6px; flex-wrap:wrap; padding:0 2px 4px; }
-  .ta-qa-pv:empty { display:none; }
-  .ta-qa-hint { display:none; font-size:10.5px; color:var(--faint); line-height:1.7; padding:0 2px 2px; }
-  .ta-qa.focus .ta-qa-hint { display:block; }
-  .ta-chip.pri { color:var(--pri); background:var(--pri-soft); }
-
-  /* Search + quick filters */
-  .ta-search { display:none; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:0 13px; margin-bottom:12px; box-shadow:var(--shadow-sm); animation:taFade .24s ease; }
-  .ta-search.on { display:flex; }
-  .ta-search .msr { font-size:19px; color:var(--faint); flex-shrink:0; }
-  .ta-search input { flex:1; min-width:0; border:none; background:transparent; outline:none; font-family:inherit; font-size:16px; color:var(--text); padding:12px 0; }
-  .ta-search input::placeholder { color:var(--faint); }
-  .ta-search .clr { cursor:pointer; padding:6px; margin:-6px; }
-  .ta-filters { display:flex; min-width:0; gap:7px; overflow-x:auto; padding:1px 2px 12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .ta-filters::-webkit-scrollbar { display:none; }
-  .ta-fl { flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; padding:8px 13px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background .18s, color .18s, border-color .18s; }
-  .ta-fl .msr { font-size:15px; }
-  .ta-fl .n { font-size:10.5px; opacity:.75; font-weight:800; }
-  .ta-fl.on { background:var(--pri); border-color:var(--pri); color:#fff; }
-  .ta-fl:active { transform:scale(.96); }
-
-  /* Snackbar (undo) */
-  .ta-snack { position:absolute; left:14px; right:14px; bottom:calc(86px + env(safe-area-inset-bottom)); z-index:30; display:flex; align-items:center; gap:8px; background:#1D2A22; color:#F3EEE2; border-radius:16px; padding:11px 14px; box-shadow:0 18px 38px -14px rgba(0,0,0,0.65); transform:translateY(150%); opacity:0; transition:transform .34s cubic-bezier(.22,.61,.36,1), opacity .28s; pointer-events:none; }
-  .ta-snack.on { transform:none; opacity:1; pointer-events:auto; }
-  .ta-snack .msg { flex:1; min-width:0; font-size:13px; font-weight:700; line-height:1.55; }
-  .ta-snack .undo { flex-shrink:0; background:transparent; border:none; color:#E4C687; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; padding:7px 9px; border-radius:10px; }
-  .ta-snack .undo:active { background:rgba(255,255,255,0.12); }
-  .ta-snack .sx { flex-shrink:0; color:rgba(255,255,255,0.5); cursor:pointer; font-size:19px; }
-
-  /* Bottom navigation */
-  .ta-nav { flex-shrink:0; display:flex; align-items:center; justify-content:space-around; background:var(--surface); border-top:1px solid var(--border); padding:8px 6px calc(8px + env(safe-area-inset-bottom)); position:relative; box-shadow:0 -6px 20px -12px rgba(15,23,42,0.2); }
-  .ta-nav-i { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 0; color:var(--faint); cursor:pointer; position:relative; user-select:none; border-radius:14px; transition:color .2s; }
-  .ta-nav-i .msr { font-size:25px; transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
-  .ta-nav-i .lb { font-size:10px; font-weight:700; }
-  .ta-nav-i.on { color:var(--pri); }
-  .ta-nav-i.on .msr { transform:translateY(-2px); }
-  .ta-nav-i.on .msr { font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24; }
-  .ta-nav-add { flex:0 0 auto; }
-  .ta-nav-add .fab { width:56px; height:56px; border-radius:20px; background:linear-gradient(150deg,#E4C687,#A5793A); color:#2A2010; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 26px -8px rgba(140,100,40,0.6); margin-top:-24px; transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
-  .ta-nav-add .fab .msr { font-size:30px; }
-  .ta-nav-add:active .fab { transform:scale(.9) rotate(90deg); }
-
-  /* Add task view */
-  .ta-add-h { font-size:20px; font-weight:800; margin-bottom:16px; }
-  .ta-field { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:var(--shadow-sm); }
-  .ta-field .fl { font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
-  .ta-field .fl .msr { font-size:17px; color:var(--pri); }
-  .ta-input { width:100%; border:none; background:transparent; font-family:inherit; font-size:16px; color:var(--text); outline:none; }
-  .ta-input::placeholder { color:var(--faint); }
-  textarea.ta-input { resize:none; min-height:52px; line-height:1.6; }
-  .ta-row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .ta-dateinput { width:100%; border:none; background:transparent; font-family:inherit; font-size:15px; color:var(--text); outline:none; min-height:26px; }
-  .ta-chips { display:flex; gap:8px; flex-wrap:wrap; }
-  .ta-opt { display:inline-flex; align-items:center; gap:5px; padding:9px 13px; border-radius:14px; border:1.5px solid var(--border); background:var(--surface2); color:var(--muted); font-size:13px; font-weight:700; cursor:pointer; transition:all .18s; }
-  .ta-opt .msr { font-size:17px; }
-  .ta-opt .pd { width:11px; height:11px; border-radius:50%; }
-  .ta-opt.on { color:#fff; }
-  .ta-cat-opt.on { border-color:transparent; }
-  .ta-toggle { width:48px; height:28px; border-radius:20px; background:var(--border); position:relative; cursor:pointer; transition:background .2s; flex-shrink:0; }
-  .ta-toggle::after { content:''; position:absolute; top:3px; right:3px; width:22px; height:22px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.2); transition:transform .22s cubic-bezier(.34,1.56,.64,1); }
-  .ta-toggle.on { background:var(--pri); }
-  .ta-toggle.on::after { transform:translateX(-20px); }
-  .ta-field.row { display:flex; align-items:center; justify-content:space-between; }
-  .ta-save { width:100%; padding:16px; border:none; border-radius:18px; background:linear-gradient(150deg,#B2833F,#6E4A18); color:#FFF6E4; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 14px 30px -12px rgba(110,74,24,0.6); margin-top:4px; }
-  .ta-save:active { transform:scale(.98); }
-  .ta-cancel { width:100%; padding:13px; border:none; border-radius:16px; background:transparent; color:var(--muted); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; margin-top:6px; }
-
-  /* Detail sheet */
-  .ta-sheet { position:absolute; inset:0; z-index:20; background:var(--bg); display:flex; flex-direction:column; transform:translateY(100%); transition:transform .34s cubic-bezier(.22,.61,.36,1); }
-  .ta-sheet.open { transform:none; }
-  .ta-sheet-top { display:flex; align-items:center; gap:8px; padding:14px 12px; }
-  .ta-sheet-top .bk { width:42px; height:42px; border-radius:13px; background:var(--surface); border:1px solid var(--border); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; }
-  .ta-sheet-top .sp { flex:1; }
-  .ta-sheet-body { flex:1; overflow-y:auto; padding:6px 18px 26px; }
-  .ta-d-title { font-size:23px; font-weight:800; line-height:1.35; word-break:break-word; }
-  .ta-d-title.done { color:var(--faint); text-decoration:line-through; }
-  .ta-d-meta { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 16px; }
-  .ta-d-block { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:var(--shadow-sm); }
-  .ta-d-block .bh { font-size:12.5px; font-weight:800; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
-  .ta-d-block .bh .msr { font-size:17px; color:var(--pri); }
-  .ta-d-desc { font-size:14.5px; color:var(--text); line-height:1.7; white-space:pre-wrap; word-break:break-word; }
-  .ta-sub { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
-  .ta-sub:last-child { border-bottom:none; }
-  .ta-sub .sc { width:22px; height:22px; border-radius:50%; border:2px solid var(--faint); flex-shrink:0; position:relative; cursor:pointer; }
-  .ta-sub.done .sc { background:var(--ok); border-color:var(--ok); }
-  .ta-sub.done .sc::after { content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#fff; }
-  .ta-sub .st { flex:1; font-size:14px; color:var(--text); }
-  .ta-sub.done .st { color:var(--faint); text-decoration:line-through; }
-  .ta-sub .sx { color:var(--faint); cursor:pointer; font-size:16px; }
-  .ta-sub-add { display:flex; align-items:center; gap:10px; padding-top:10px; }
-  .ta-sub-add input { flex:1; border:none; background:var(--surface2); border-radius:10px; padding:9px 12px; font-family:inherit; font-size:14px; color:var(--text); outline:none; }
-  .ta-subbar { height:7px; border-radius:20px; background:var(--surface2); overflow:hidden; margin-bottom:10px; }
-  .ta-subbar span { display:block; height:100%; background:var(--ok); border-radius:20px; transition:width .35s ease; }
-  .ta-d-actions { display:flex; gap:10px; margin-top:8px; }
-  .ta-d-btn { flex:1; padding:14px; border:none; border-radius:15px; font-family:inherit; font-size:14.5px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; }
-  .ta-d-btn.done { background:var(--ok); color:#fff; }
-  .ta-d-btn.del { background:rgba(239,68,68,0.12); color:var(--danger); flex:0 0 auto; padding:14px 18px; }
-  .ta-log { font-size:12.5px; color:var(--muted); line-height:1.9; }
-
-  /* Options menu (bottom sheet) */
-  .ta-menu-scrim { position:absolute; inset:0; z-index:30; background:rgba(15,23,42,0.45); display:none; align-items:flex-end; }
-  .ta-menu-scrim.open { display:flex; animation:taFade .2s; }
-  .ta-menu { width:100%; background:var(--surface); border-radius:24px 24px 0 0; padding:8px 10px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px -10px rgba(0,0,0,0.4); animation:taUp .3s cubic-bezier(.22,.61,.36,1); }
-  @keyframes taUp { from { transform:translateY(100%); } to { transform:none; } }
-  .ta-menu .grip { width:40px; height:4px; border-radius:4px; background:var(--border); margin:6px auto 12px; }
-  .ta-menu-i { display:flex; align-items:center; gap:14px; padding:14px 14px; border-radius:14px; font-size:15px; font-weight:600; color:var(--text); cursor:pointer; }
-  .ta-menu-i:active { background:var(--surface2); }
-  .ta-menu-i .msr { font-size:22px; color:var(--muted); }
-  .ta-menu-i.danger { color:var(--danger); } .ta-menu-i.danger .msr { color:var(--danger); }
-
-  /* Calendar view (theme-aware) */
-  .ta-cal-h { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
-  .ta-cal-h .nav { width:42px; height:42px; border-radius:13px; background:var(--surface); border:1px solid var(--border); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; }
-  .ta-cal-h .ttl { text-align:center; }
-  .ta-cal-h .g { font-size:17px; font-weight:800; }
-  .ta-cal-h .hj { font-size:12px; color:var(--muted); margin-top:2px; }
-  .ta-wd { display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:6px; }
-  .ta-wd > div { text-align:center; font-size:10.5px; font-weight:700; color:var(--muted); padding:4px 0; }
-  .ta-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
-  .ta-cell { aspect-ratio:1; border-radius:13px; background:var(--surface); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; position:relative; }
-  .ta-cell.blank { background:transparent; border:none; cursor:default; }
-  .ta-cell .cg { font-size:14.5px; font-weight:800; color:var(--text); }
-  .ta-cell .ch { font-size:9px; color:var(--faint); }
-  .ta-cell.today { background:var(--pri); border-color:var(--pri); }
-  .ta-cell.today .cg, .ta-cell.today .ch { color:#fff; }
-  .ta-cell.sel { box-shadow:0 0 0 2px var(--pri) inset; }
-  .ta-cell .dots { display:flex; gap:2px; position:absolute; bottom:6px; }
-  .ta-cell .dots i { width:5px; height:5px; border-radius:50%; }
-  .ta-cell.today .dots i { background:#fff !important; }
-  .ta-cal-day { margin-top:16px; }
-  .ta-cal-day .dh { font-size:14px; font-weight:800; margin-bottom:10px; }
-
-  /* Stats view */
-  .ta-stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:18px; }
-  .ta-donut-wrap { display:flex; align-items:center; gap:18px; }
-  .ta-donut { position:relative; width:120px; height:120px; flex-shrink:0; }
-  .ta-donut svg { transform:rotate(-90deg); }
-  .ta-donut .mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .ta-donut .mid .n { font-size:24px; font-weight:800; }
-  .ta-donut .mid .l { font-size:11px; color:var(--muted); }
-  .ta-leg { flex:1; }
-  .ta-leg-i { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); margin-bottom:8px; }
-  .ta-leg-i .d { width:11px; height:11px; border-radius:4px; }
-  .ta-leg-i b { margin-inline-start:auto; font-weight:800; }
-  .ta-bars { display:flex; align-items:flex-end; justify-content:space-between; gap:7px; height:130px; padding-top:10px; }
-  .ta-bar-c { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
-  .ta-bar { width:100%; max-width:26px; border-radius:8px 8px 4px 4px; background:linear-gradient(180deg,#C9A96A,#8A5F22); min-height:4px; transition:height .5s cubic-bezier(.22,.61,.36,1); }
-  .ta-bar-c .bl { font-size:10.5px; color:var(--muted); font-weight:700; }
-  .ta-bar-c .bv { font-size:10px; color:var(--faint); font-weight:700; }
-
-  /* Settings */
-  .ta-set-i { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:15px; margin-bottom:11px; display:flex; align-items:center; gap:13px; box-shadow:var(--shadow-sm); }
-  .ta-set-i .ic { width:40px; height:40px; border-radius:12px; background:var(--pri-soft); color:var(--pri); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .ta-set-i .tx { flex:1; }
-  .ta-set-i .tx .t { font-size:14.5px; font-weight:700; }
-  .ta-set-i .tx .s { font-size:11.5px; color:var(--muted); margin-top:2px; }
-  .ta-seg { display:flex; background:var(--surface2); border-radius:12px; padding:3px; gap:2px; }
-  .ta-seg button { border:none; background:transparent; font-family:inherit; font-size:12.5px; font-weight:700; color:var(--muted); padding:7px 12px; border-radius:9px; cursor:pointer; }
-  .ta-seg button.on { background:var(--surface); color:var(--pri); box-shadow:var(--shadow-sm); }
-  .ta-bk-btns { display:flex; gap:6px; flex-shrink:0; }
-  .ta-mini { border:none; border-radius:11px; padding:10px 14px; min-height:42px; font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; background:var(--pri); color:#fff; }
-  .ta-mini.alt { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
-  .ta-mini:active { transform:scale(.95); }
-
-  @media (max-width:400px){ .ta-stats-row { grid-template-columns:repeat(2,1fr); } .ta-nav-i .lb { font-size:9px; } }
+  /* LIVE TV */
   #live { grid-area:live; background:radial-gradient(130% 120% at 100% -20%,rgba(201,169,106,0.06),transparent 44%),repeating-linear-gradient(94deg,rgba(255,240,210,0.015) 0 1px,transparent 1px 5px),linear-gradient(158deg,#272320,#211E1B 52%,#191715); border:1px solid rgba(201,169,106,0.12); box-shadow:inset 0 1px 0 rgba(255,238,200,0.05),0 20px 46px -30px rgba(0,0,0,0.75); padding:26px; display:flex; flex-direction:column; gap:16px; }
   #live .head { display:flex; align-items:center; justify-content:space-between; }
   #live .head .sub { font-size:12px; color:#7C766A; margin-top:2px; }
@@ -654,23 +379,40 @@
   .close-tafsir { position:absolute; top:16px; left:16px; color:#7C766A; cursor:pointer; font-size:20px; }
 
   /* ===== version chip + what's-new modal + update toast ===== */
-  #ver-chip { position:relative; display:inline-flex; align-items:center; gap:7px; padding:11px 20px; border-radius:999px; cursor:pointer;
+  #ver-chip, #settings-chip { position:relative; display:inline-flex; align-items:center; gap:7px; padding:11px 20px; border-radius:999px; cursor:pointer;
     border:1px solid rgba(201,169,106,0.28); background:linear-gradient(160deg,rgba(201,169,106,0.10),rgba(201,169,106,0.03));
     color:#E4C687; font-size:12.5px; font-weight:500; transition:border-color .2s ease, background .2s ease; }
-  #ver-chip:hover { border-color:#C9A96A; background:rgba(201,169,106,0.14); }
+  #ver-chip:hover, #settings-chip:hover { border-color:#C9A96A; background:rgba(201,169,106,0.14); }
   #ver-chip .ver-dot { width:7px; height:7px; border-radius:50%; background:#E0463C; box-shadow:0 0 6px rgba(224,70,60,0.8); display:none; }
   #ver-chip.has-new .ver-dot { display:block; animation:verpulse 1.6s infinite; }
   @keyframes verpulse { 50% { opacity:0.35; } }
 
-  #whatsnew-modal { position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:10000; display:none; align-items:center; justify-content:center; padding:20px; }
-  #whatsnew-box { background:linear-gradient(165deg,#26221F,#1B1815); border:1px solid rgba(201,169,106,0.45); border-radius:22px;
+  #whatsnew-modal, #settings-modal { position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:10000; display:none; align-items:center; justify-content:center; padding:20px; }
+  #whatsnew-box, #settings-box { background:linear-gradient(165deg,#26221F,#1B1815); border:1px solid rgba(201,169,106,0.45); border-radius:22px;
     max-width:520px; width:100%; max-height:min(78vh,640px); display:flex; flex-direction:column; position:relative;
     box-shadow:0 40px 80px rgba(0,0,0,0.6); overflow:hidden; }
-  #whatsnew-box .wn-head { padding:22px 26px 16px; border-bottom:1px solid rgba(201,169,106,0.16); }
-  #whatsnew-box .wn-title { color:#F0DCA8; font-size:19px; font-weight:700; }
-  #whatsnew-box .wn-sub { color:#9A9488; font-size:12.5px; margin-top:4px; }
-  #whatsnew-box .wn-close { position:absolute; top:18px; left:18px; color:#7C766A; cursor:pointer; font-size:22px; line-height:1; }
-  #whatsnew-box .wn-close:hover { color:#E0796F; }
+  #whatsnew-box .wn-head, #settings-box .wn-head { padding:22px 26px 16px; border-bottom:1px solid rgba(201,169,106,0.16); }
+  #whatsnew-box .wn-title, #settings-box .wn-title { color:#F0DCA8; font-size:19px; font-weight:700; }
+  #whatsnew-box .wn-sub, #settings-box .wn-sub { color:#9A9488; font-size:12.5px; margin-top:4px; }
+  #whatsnew-box .wn-close, #settings-box .wn-close { position:absolute; top:18px; left:18px; color:#7C766A; cursor:pointer; font-size:22px; line-height:1; }
+  #whatsnew-box .wn-close:hover, #settings-box .wn-close:hover { color:#E0796F; }
+  .foot-chips { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; }
+  #settings-list { overflow:auto; padding:4px 24px 20px; }
+  .st-row { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px dashed rgba(201,169,106,0.14); }
+  .st-row:last-child { border-bottom:none; }
+  .st-tx { flex:1; min-width:0; }
+  .st-t { color:#F0DCA8; font-size:14.5px; font-weight:700; }
+  .st-s { color:#9A9488; font-size:12px; margin-top:3px; line-height:1.7; }
+  .st-btns { display:flex; gap:8px; flex-shrink:0; }
+  .st-btn { font-family:inherit; font-size:12.5px; font-weight:700; border-radius:11px; padding:10px 15px; min-height:44px; cursor:pointer; flex-shrink:0;
+    border:1px solid rgba(201,169,106,0.45); background:linear-gradient(155deg,#C9A96A,#A98243); color:#1A1917; }
+  .st-btn.alt { background:rgba(201,169,106,0.08); color:#E4C687; }
+  .st-btn:active { transform:scale(.96); }
+  .st-toggle { width:52px; height:32px; border-radius:20px; background:rgba(255,255,255,0.14); position:relative; cursor:pointer; flex-shrink:0; transition:background .2s ease; }
+  .st-toggle::after { content:''; position:absolute; top:4px; right:4px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.35); transition:transform .22s cubic-bezier(.34,1.56,.64,1); }
+  .st-toggle.on { background:#C9A96A; }
+  .st-toggle.on::after { transform:translateX(-20px); }
+  @media (max-width:420px){ .st-row:has(.st-btns) { flex-wrap:wrap; } .st-btns { width:100%; } .st-btns .st-btn { flex:1; } }
   #whatsnew-list { overflow:auto; padding:18px 26px 24px; scrollbar-width:thin; scrollbar-color:rgba(176,139,70,0.4) transparent; }
   .wn-rel { padding:14px 0 16px; border-bottom:1px dashed rgba(201,169,106,0.14); }
   .wn-rel:last-child { border-bottom:none; }
@@ -784,7 +526,7 @@
     #quran .surah-select { min-height:46px; padding:11px 12px; }
     .quran-search-input { min-height:46px; padding:13px 16px; }
     .social-badge { padding:13px 22px; font-size:14px; min-height:46px; }
-    #ver-chip { min-height:46px; }
+    #ver-chip, #settings-chip { min-height:46px; }
   }
 </style>
 </head>
@@ -952,202 +694,6 @@
         </div>
       </div>
 
-      <!-- TASKS -->
-      <div id="planner" class="card">
-       <div class="ta" id="tasks-app" data-theme="light">
-        <div class="ta-body" id="ta-body">
-
-          <!-- HOME -->
-          <section class="ta-view on" id="ta-home">
-            <div class="ta-hd">
-              <div>
-                <div class="greet" id="ta-greet"></div>
-                <div class="name" id="ta-name">أبو سعد</div>
-                <div class="date" id="ta-today-date"></div>
-              </div>
-              <div class="hd-btns">
-                <div class="th-btn" id="ta-search-btn" title="بحث"><span class="msr">search</span></div>
-                <div class="th-btn" id="ta-theme-quick" title="الوضع"><span class="msr">dark_mode</span></div>
-              </div>
-            </div>
-            <div class="ta-search" id="ta-search">
-              <span class="msr">search</span>
-              <input type="text" id="ta-search-in" placeholder="ابحث في المهام والملاحظات…">
-              <span class="msr clr" id="ta-search-clr">close</span>
-            </div>
-            <div class="ta-hero">
-              <div class="ta-ring" id="ta-ring"></div>
-              <div class="h-txt">
-                <div class="h-title" id="ta-hero-title"></div>
-                <div class="h-sub" id="ta-hero-sub"></div>
-              </div>
-            </div>
-            <div class="ta-stats-row" id="ta-home-stats"></div>
-            <div class="ta-qa" id="ta-qa">
-              <div class="ta-qa-row">
-                <span class="lead msr">bolt</span>
-                <input type="text" class="ta-qa-in" id="ta-qa-in" placeholder="إضافة سريعة… مثال: اجتماع غدًا ٥ م عاجل">
-                <button class="ta-qa-go" id="ta-qa-go" title="إضافة"><span class="msr">arrow_upward</span></button>
-              </div>
-              <div class="ta-qa-pv" id="ta-qa-pv"></div>
-              <div class="ta-qa-hint">يفهم تلقائيًا: اليوم · غدًا · بعد غد · الأحد · ٥ م · ٧:٣٠ مساءً · عاجل · مهم · ‎#العمل · يوميًا</div>
-            </div>
-            <div class="ta-filters" id="ta-filters"></div>
-            <div id="ta-home-sections"></div>
-          </section>
-
-          <!-- CALENDAR -->
-          <section class="ta-view" id="ta-cal">
-            <div class="ta-cal-h">
-              <div class="nav" id="ta-cal-prev"><span class="msr">chevron_right</span></div>
-              <div class="ttl"><div class="g" id="ta-cal-g"></div><div class="hj" id="ta-cal-hj"></div></div>
-              <div class="nav" id="ta-cal-next"><span class="msr">chevron_left</span></div>
-            </div>
-            <div class="ta-wd"><div>السبت</div><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div></div>
-            <div class="ta-grid" id="ta-cal-grid"></div>
-            <div class="ta-cal-day" id="ta-cal-day"></div>
-          </section>
-
-          <!-- ADD -->
-          <section class="ta-view" id="ta-add">
-            <div class="ta-add-h" id="ta-add-h">مهمة جديدة</div>
-            <div class="ta-field">
-              <div class="fl"><span class="msr">title</span> عنوان المهمة</div>
-              <input type="text" class="ta-input" id="ta-f-title" placeholder="ماذا تريد أن تنجز؟">
-            </div>
-            <div class="ta-field">
-              <div class="fl"><span class="msr">notes</span> الوصف</div>
-              <textarea class="ta-input" id="ta-f-desc" placeholder="تفاصيل مختصرة (اختياري)"></textarea>
-            </div>
-            <div class="ta-row2">
-              <div class="ta-field">
-                <div class="fl"><span class="msr">event</span> التاريخ</div>
-                <input type="date" class="ta-dateinput" id="ta-f-date">
-              </div>
-              <div class="ta-field">
-                <div class="fl"><span class="msr">schedule</span> الوقت</div>
-                <input type="time" class="ta-dateinput" id="ta-f-time">
-              </div>
-            </div>
-            <div class="ta-field">
-              <div class="fl"><span class="msr">flag</span> الأولوية</div>
-              <div class="ta-chips" id="ta-f-prio"></div>
-            </div>
-            <div class="ta-field">
-              <div class="fl"><span class="msr">category</span> التصنيف</div>
-              <div class="ta-chips" id="ta-f-cat"></div>
-            </div>
-            <div class="ta-field">
-              <div class="fl"><span class="msr">repeat</span> التكرار</div>
-              <div class="ta-chips" id="ta-f-rep"></div>
-            </div>
-            <div class="ta-field row">
-              <div class="fl" style="margin:0"><span class="msr">notifications</span> تذكير</div>
-              <div class="ta-toggle" id="ta-f-remind"></div>
-            </div>
-            <div class="ta-field">
-              <div class="fl"><span class="msr">sticky_note_2</span> ملاحظات</div>
-              <textarea class="ta-input" id="ta-f-notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-            </div>
-            <button class="ta-save" id="ta-f-save">حفظ المهمة</button>
-            <button class="ta-cancel" id="ta-f-cancel">إلغاء</button>
-          </section>
-
-          <!-- STATS -->
-          <section class="ta-view" id="ta-stats">
-            <div class="ta-add-h">الإحصائيات</div>
-            <div class="ta-stats-grid" id="ta-stats-cards"></div>
-            <div class="ta-d-block">
-              <div class="bh"><span class="msr">donut_large</span> توزيع المهام</div>
-              <div class="ta-donut-wrap"><div class="ta-donut" id="ta-donut"></div><div class="ta-leg" id="ta-donut-leg"></div></div>
-            </div>
-            <div class="ta-d-block">
-              <div class="bh"><span class="msr">bar_chart</span> الإنتاجية الأسبوعية (مهام منجزة)</div>
-              <div class="ta-bars" id="ta-bars"></div>
-            </div>
-            <div class="ta-d-block">
-              <div class="bh"><span class="msr">calendar_month</span> نسبة الإنجاز الشهرية</div>
-              <div class="ta-subbar" style="height:12px;margin:4px 0 10px"><span id="ta-month-bar" style="width:0"></span></div>
-              <div style="font-size:13px;color:var(--muted)" id="ta-month-txt"></div>
-            </div>
-          </section>
-
-          <!-- SETTINGS -->
-          <section class="ta-view" id="ta-settings">
-            <div class="ta-add-h">الإعدادات</div>
-            <div class="ta-set-i">
-              <div class="ic"><span class="msr">contrast</span></div>
-              <div class="tx"><div class="t">المظهر</div><div class="s">فاتح · داكن · تلقائي</div></div>
-              <div class="ta-seg" id="ta-theme-seg">
-                <button data-th="light">فاتح</button><button data-th="dark">داكن</button><button data-th="auto">تلقائي</button>
-              </div>
-            </div>
-            <div class="ta-set-i" id="ta-set-clear" style="cursor:pointer">
-              <div class="ic"><span class="msr">mop</span></div>
-              <div class="tx"><div class="t">مسح المهام المنجزة</div><div class="s">حذف كل المهام المكتملة</div></div>
-              <span class="msr" style="color:var(--faint)">chevron_left</span>
-            </div>
-            <div class="ta-set-i">
-              <div class="ic"><span class="msr">backup</span></div>
-              <div class="tx"><div class="t">نسخة احتياطية</div><div class="s" id="ta-backup-s">لكل بيانات الموقع — احفظها في ملف</div></div>
-              <div class="ta-bk-btns">
-                <button class="ta-mini" id="ta-export">تصدير</button>
-                <button class="ta-mini alt" id="ta-import-btn">استيراد</button>
-              </div>
-              <input type="file" id="ta-import-file" accept="application/json,.json" style="display:none">
-            </div>
-            <div class="ta-set-i">
-              <div class="ic"><span class="msr">groups</span></div>
-              <div class="tx"><div class="t">زوّار الموقع</div><div class="s" id="ta-visitors">—</div></div>
-              <div class="th-btn" id="ta-visitors-refresh" title="تحديث"><span class="msr">refresh</span></div>
-            </div>
-            <div class="ta-set-i">
-              <div class="ic"><span class="msr">person_off</span></div>
-              <div class="tx"><div class="t">لا تحسب زياراتي</div><div class="s" id="ta-skip-s">استثنِ هذا الجهاز — فيصبح العدّاد لغيرك فقط</div></div>
-              <div class="ta-toggle" id="ta-skip-count"></div>
-            </div>
-            <div class="ta-set-i">
-              <div class="ic"><span class="msr">info</span></div>
-              <div class="tx"><div class="t">تطبيق المهام</div><div class="s" id="ta-ver"></div></div>
-            </div>
-          </section>
-
-        </div>
-
-        <!-- Bottom navigation -->
-        <nav class="ta-nav">
-          <div class="ta-nav-i on" data-view="ta-home"><span class="msr">home</span><span class="lb">الرئيسية</span></div>
-          <div class="ta-nav-i" data-view="ta-cal"><span class="msr">calendar_month</span><span class="lb">التقويم</span></div>
-          <div class="ta-nav-add" id="ta-nav-add"><div class="fab"><span class="msr">add</span></div></div>
-          <div class="ta-nav-i" data-view="ta-stats"><span class="msr">bar_chart</span><span class="lb">الإحصائيات</span></div>
-          <div class="ta-nav-i" data-view="ta-settings"><span class="msr">settings</span><span class="lb">الإعدادات</span></div>
-        </nav>
-
-        <!-- Detail sheet -->
-        <div class="ta-sheet" id="ta-sheet">
-          <div class="ta-sheet-top">
-            <div class="bk" id="ta-sheet-back"><span class="msr">arrow_forward</span></div>
-            <div class="sp"></div>
-            <div class="bk" id="ta-sheet-opts"><span class="msr">more_horiz</span></div>
-          </div>
-          <div class="ta-sheet-body" id="ta-sheet-body"></div>
-        </div>
-
-        <!-- Options bottom sheet -->
-        <div class="ta-menu-scrim" id="ta-menu-scrim">
-          <div class="ta-menu" id="ta-menu"></div>
-        </div>
-
-        <!-- Undo snackbar -->
-        <div class="ta-snack" id="ta-snack">
-          <div class="msg"></div>
-          <button class="undo" type="button">تراجع</button>
-          <span class="sx msr" id="ta-snack-x">close</span>
-        </div>
-
-       </div>
-      </div><!-- /planner -->
-
       <!-- QURAN -->
       <div id="quran" class="card">
         <div class="head">
@@ -1280,7 +826,10 @@
       <!-- SOCIAL -->
       <div id="social-row" class="card">
         <a href="mailto:msms11111@gmail.com" class="social-badge"><b>@</b> البريد <span dir="ltr" class="mail">msms11111@gmail.com</span></a>
-        <span id="ver-chip" role="button" tabindex="0" title="ما الجديد؟"><span class="ver-dot"></span>✦ <span id="ver-num"></span></span>
+        <div class="foot-chips">
+          <span id="settings-chip" role="button" tabindex="0" title="النسخة الاحتياطية وزوّار الموقع">⚙ الإعدادات</span>
+          <span id="ver-chip" role="button" tabindex="0" title="ما الجديد؟"><span class="ver-dot"></span>✦ <span id="ver-num"></span></span>
+        </div>
       </div>
 
     </div>
@@ -1317,6 +866,35 @@
       <div class="wn-sub">سجل تحديثات وتحسينات اللوحة</div>
     </div>
     <div id="whatsnew-list"></div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div id="settings-modal">
+  <div id="settings-box" role="dialog" aria-label="الإعدادات">
+    <span class="wn-close" id="settings-close" role="button" aria-label="إغلاق">×</span>
+    <div class="wn-head">
+      <div class="wn-title">الإعدادات</div>
+      <div class="wn-sub">النسخة الاحتياطية وإحصاءات الزوّار</div>
+    </div>
+    <div id="settings-list">
+      <div class="st-row">
+        <div class="st-tx"><div class="st-t">نسخة احتياطية</div><div class="st-s" id="st-backup-s">لكل بيانات الموقع (المسبحة، علامات المصحف…) — احفظها في ملف</div></div>
+        <div class="st-btns">
+          <button class="st-btn" id="st-export" type="button">تصدير</button>
+          <button class="st-btn alt" id="st-import-btn" type="button">استيراد</button>
+        </div>
+        <input type="file" id="st-import-file" accept="application/json,.json" style="display:none">
+      </div>
+      <div class="st-row">
+        <div class="st-tx"><div class="st-t">زوّار الموقع</div><div class="st-s" id="st-visitors">—</div></div>
+        <button class="st-btn alt" id="st-visitors-refresh" type="button">تحديث</button>
+      </div>
+      <div class="st-row">
+        <div class="st-tx"><div class="st-t">لا تحسب زياراتي</div><div class="st-s" id="st-skip-s">استثنِ هذا الجهاز — فيصبح العدّاد لغيرك فقط</div></div>
+        <div class="st-toggle" id="st-skip" role="switch" aria-checked="false" aria-label="لا تحسب زياراتي" tabindex="0"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1415,868 +993,25 @@
   renderClock();
   setInterval(renderClock, 1000);
 
-  // ================= TASKS APP (redesign) =================
-  var TA_KEY = "abusaad_tasks_app_v1";
-  var TA_GEN = 1;
-  var TA_CATS = [
-    { key: "home", label: "المنزل", icon: "home", color: "#2563EB" },
-    { key: "work", label: "العمل", icon: "work", color: "#0EA5E9" },
-    { key: "personal", label: "شخصي", icon: "person", color: "#8B5CF6" },
-    { key: "finance", label: "مالية", icon: "savings", color: "#10B981" },
-    { key: "health", label: "الصحة", icon: "favorite", color: "#F43F5E" },
-    { key: "study", label: "الدراسة", icon: "school", color: "#F59E0B" },
-    { key: "travel", label: "السفر", icon: "flight", color: "#14B8A6" }
-  ];
-  var TA_PRIOS = [
-    { key: "urgent", label: "عاجل جدًا", color: "#EF4444" },
-    { key: "high", label: "عالي", color: "#F59E0B" },
-    { key: "med", label: "متوسط", color: "#EAB308" },
-    { key: "low", label: "منخفض", color: "#22C55E" }
-  ];
-  var TA_REPEATS = [
-    { key: "none", label: "بدون" }, { key: "daily", label: "يومي" },
-    { key: "weekly", label: "أسبوعي" }, { key: "monthly", label: "شهري" }
-  ];
-  function taCat(k) { for (var i = 0; i < TA_CATS.length; i++) if (TA_CATS[i].key === k) return TA_CATS[i]; return TA_CATS[0]; }
-  function taPrio(k) { for (var i = 0; i < TA_PRIOS.length; i++) if (TA_PRIOS[i].key === k) return TA_PRIOS[i]; return TA_PRIOS[2]; }
-
-  function taMigrate() {
-    var out = [], nid = 1;
-    try {
-      var p2 = JSON.parse(localStorage.getItem("abusaad_planner_v2") || "null");
-      if (p2 && p2.tasks && p2.lists) {
-        var lname = {}; p2.lists.forEach(function (L) { lname[L.id] = L.name; });
-        p2.tasks.forEach(function (t) {
-          var nm = lname[t.list] || "";
-          var cat = nm.indexOf("منزل") >= 0 ? "home" : (nm.indexOf("عمل") >= 0 ? "work" : "personal");
-          var prio = nm.indexOf("عاجل") >= 0 ? "urgent" : (t.star ? "high" : "med");
-          out.push({ id: "k" + (nid++), title: String(t.text || ""), desc: "", done: !!t.done,
-            date: (typeof t.due === "string" && t.due) ? t.due : null, time: null, priority: prio,
-            category: cat, repeat: "none", reminder: false, notes: String(t.note || ""), subtasks: [],
-            created: Date.now(), completedAt: t.done ? Date.now() : null });
-        });
-      }
-    } catch (e) {}
-    return { nid: nid, tasks: out };
-  }
-
-  function taLoad() {
-    var raw = null; try { raw = localStorage.getItem(TA_KEY); } catch (e) {}
-    if (raw) { try { var s = JSON.parse(raw); if (s && s.tasks) return s; } catch (e) {} }
-    var m = taMigrate();
-    return { gen: TA_GEN, nid: m.nid, theme: "light", tasks: m.tasks };
-  }
-  var TA = taLoad();
-  var taView = "ta-home", taEditId = null, taSheetId = null, taMenuId = null;
-  var taFilter = "all", taQuery = "";
-  var taCalY, taCalM, taCalSel = null;
-  var taNewPrio = "med", taNewCat = "home", taNewRep = "none", taNewRemind = false;
-
-  /* نص القرآن المخزَّن محليًا قابل لإعادة التحميل، أما المهام فلا — فإن امتلأت المساحة
-     نُفرغ مخزن القرآن ونعيد المحاولة، وإن فشل الحفظ بعدها نُعلم المستخدم بدل الصمت. */
-  function freeQuranCache() {
-    var keys = [];
-    try {
-      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("abusaad_quran_cache_v1_") === 0) keys.push(k); }
-      keys.forEach(function (k) { localStorage.removeItem(k); });
-    } catch (e) {}
-    return keys.length;
-  }
-  var taSaveWarned = false;
-  function taSave() {
-    var data = JSON.stringify(TA);
-    try { localStorage.setItem(TA_KEY, data); taSaveWarned = false; return true; } catch (e) {}
-    if (freeQuranCache()) { try { localStorage.setItem(TA_KEY, data); taSaveWarned = false; return true; } catch (e2) {} }
-    if (!taSaveWarned) { taSaveWarned = true; setTimeout(function () { taSnack("⚠️ تعذّر حفظ المهام — مساحة التخزين ممتلئة أو محجوبة", null); }, 0); }
-    return false;
-  }
-  function taById(id) { for (var i = 0; i < TA.tasks.length; i++) if (TA.tasks[i].id === id) return TA.tasks[i]; return null; }
-
-  var TA_HJ_D = null, TA_HJ_MY = null;
-  try { TA_HJ_D = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric" });
-        TA_HJ_MY = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { month: "long", year: "numeric" }); } catch (e) {}
-
-  function taFmtTime(t) { if (!t) return ""; var p = t.split(":"); var h = parseInt(p[0], 10); var ap = h < 12 ? "ص" : "م"; var h12 = h % 12; if (h12 === 0) h12 = 12; return toAr(h12 + ":" + p[1]) + " " + ap; }
-  function taDateLabel(d) {
-    if (!d) return "";
-    var todayStr = fmt(new Date()); var now = new Date();
-    var tom = fmt(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-    if (d === todayStr) return "اليوم"; if (d === tom) return "غدًا";
-    var p = d.split("-").map(Number);
-    try { return toAr(new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("ar", { day: "numeric", month: "short" })); } catch (e) { return toAr(d); }
-  }
-  function taShort(s, n) { s = String(s || ""); n = n || 24; return s.length > n ? s.slice(0, n - 1) + "…" : s; }
-  var TA_PRANK = { urgent: 0, high: 1, med: 2, low: 3 };
-  function taSort(a, b) {
-    var ad = a.date || "9999-99-99", bd = b.date || "9999-99-99";
-    if (ad !== bd) return ad < bd ? -1 : 1;
-    var at = a.time || "99:99", bt = b.time || "99:99";
-    if (at !== bt) return at < bt ? -1 : 1;
-    return (TA_PRANK[a.priority] === undefined ? 9 : TA_PRANK[a.priority]) - (TA_PRANK[b.priority] === undefined ? 9 : TA_PRANK[b.priority]);
-  }
-
-  // ---------- شريط التنبيه مع التراجع ----------
-  var taSnackT = null;
-  function taHideSnack() { var el = document.getElementById("ta-snack"); if (el) el.classList.remove("on"); if (taSnackT) { clearTimeout(taSnackT); taSnackT = null; } }
-  function taSnack(msg, undoFn) {
-    var el = document.getElementById("ta-snack"); if (!el) return;
-    el.querySelector(".msg").textContent = msg;
-    var u = el.querySelector(".undo");
-    u.style.display = undoFn ? "" : "none";
-    u.onclick = function () { taHideSnack(); if (undoFn) undoFn(); };
-    el.classList.add("on");
-    if (taSnackT) clearTimeout(taSnackT);
-    taSnackT = setTimeout(taHideSnack, undoFn ? 5400 : 3000);
-  }
-  /* ينفّذ تعديلاً على المهام مع لقطة تسمح بالتراجع عنه بالكامل */
-  function taAct(msg, fn) {
-    var snap = JSON.stringify(TA.tasks), nid = TA.nid;
-    fn(); taSave(); taRenderCurrent();
-    taSnack(msg, function () {
-      try { TA.tasks = JSON.parse(snap); } catch (e) { return; }
-      TA.nid = nid; taSave(); taRenderCurrent();
-    });
-  }
-
-  // ---------- التكرار: توليد النسخة التالية عند الإنجاز ----------
-  function taNextRepeatDate(ds, rep) {
-    var d;
-    if (ds) { var p = ds.split("-").map(Number); d = new Date(p[0], p[1] - 1, p[2]); }
-    else { d = new Date(); d.setHours(0, 0, 0, 0); }
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    var guard = 0;
-    do {
-      if (rep === "daily") d.setDate(d.getDate() + 1);
-      else if (rep === "weekly") d.setDate(d.getDate() + 7);
-      else if (rep === "monthly") d.setMonth(d.getMonth() + 1);
-      else return null;
-      guard++;
-    } while (d.getTime() <= today.getTime() && guard < 400);
-    return fmt(d);
-  }
-  function taSpawnRepeat(t) {
-    if (!t.repeat || t.repeat === "none") return null;
-    var nd = taNextRepeatDate(t.date, t.repeat); if (!nd) return null;
-    var copy = {
-      id: "k" + (TA.nid++), title: t.title, desc: t.desc || "", done: false, date: nd, time: t.time || null,
-      priority: t.priority, category: t.category, repeat: t.repeat, reminder: !!t.reminder, notes: t.notes || "",
-      subtasks: (t.subtasks || []).map(function (s) { return { text: s.text, done: false }; }),
-      created: Date.now(), completedAt: null
-    };
-    TA.tasks.push(copy); return copy;
-  }
-
-  // ---------- التأجيل ----------
-  function taSnoozeDate(t, days) {
-    var base = new Date(); base.setHours(0, 0, 0, 0);
-    if (t.date) { var p = t.date.split("-").map(Number); var d = new Date(p[0], p[1] - 1, p[2]); if (d.getTime() > base.getTime()) base = d; }
-    base.setDate(base.getDate() + days); return fmt(base);
-  }
-  function taSnooze(id, days) {
-    var t = taById(id); if (!t) return;
-    var nd = taSnoozeDate(t, days);
-    taAct("أُجّلت «" + taShort(t.title, 18) + "» إلى " + taDateLabel(nd), function () { var x = taById(id); if (x) x.date = nd; });
-  }
-
-  // ---------- الإدخال الذكي بالعربية ----------
-  var TA_QK_DAYS = ["الاحد", "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "الجمعه", "السبت"]; // ترتيب getDay()
-  var TA_QK_CAT = [
-    { k: "work", w: ["العمل", "عمل", "الشغل", "شغل", "الدوام", "دوام"] },
-    { k: "home", w: ["المنزل", "منزل", "البيت", "بيت"] },
-    { k: "personal", w: ["شخصي", "الشخصي"] },
-    { k: "finance", w: ["ماليه", "الماليه", "فلوس", "راتب", "فاتوره", "بنك"] },
-    { k: "health", w: ["الصحه", "صحه", "رياضه", "طبيب", "دواء", "مستشفي"] },
-    { k: "study", w: ["الدراسه", "دراسه", "مذاكره", "اختبار", "جامعه", "محاضره"] },
-    { k: "travel", w: ["السفر", "سفر", "رحله", "طيران", "مطار", "حجز"] }
-  ];
-  /* يزيل التشكيل والتطويل، ثم يوحّد الأرقام والألف والياء والتاء المربوطة مع الحفاظ على الطول */
-  function taNorm(s) {
+  /* يوحّد النص العربي للبحث: بلا تشكيل ولا تطويل، أرقام لاتينية، ألف وياء وهاء موحّدة */
+  function arNorm(s) {
     return String(s || "")
       .replace(/[ً-ْٰـ]/g, "")
       .replace(/[٠-٩]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 1584); })
       .replace(/[۰-۹]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 1728); })
       .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
   }
-  function taParseQuick(raw) {
-    var src = String(raw || "").replace(/[ً-ْٰـ]/g, "");
-    if (!src.trim()) return null;
-    var norm = taNorm(src); // نفس طول src بعد إزالة التشكيل
-    var cuts = [], out = { title: "", date: null, time: null, priority: null, category: null, repeat: null };
-    function take(re, fn) {
-      re.lastIndex = 0; var m = re.exec(norm); if (!m) return false;
-      if (fn(m) === false) return false;
-      cuts.push([m.index, m.index + m[0].length]); return true;
-    }
-    var d0 = new Date(); d0.setHours(0, 0, 0, 0);
-    function plus(n) { var x = new Date(d0); x.setDate(x.getDate() + n); return fmt(x); }
 
-    // التاريخ (الأطول أولًا)
-    take(/(^|\s)بعد\s*غدا?(?=\s|$)/, function () { out.date = plus(2); }) ||
-    take(/(^|\s)(?:بعد\s*اسبوعين)(?=\s|$)/, function () { out.date = plus(14); }) ||
-    take(/(^|\s)(?:بعد\s*اسبوع|الاسبوع\s*(?:القادم|الجاي|المقبل))(?=\s|$)/, function () { out.date = plus(7); }) ||
-    take(/(^|\s)بعد\s*(\d{1,3})\s*(?:يوم|ايام)(?=\s|$)/, function (m) { out.date = plus(parseInt(m[2], 10)); }) ||
-    take(/(^|\s)(?:يوم\s*)?(الاحد|الاثنين|الثلاثاء|الاربعاء|الخميس|الجمعه|السبت)(?=\s|$)/, function (m) {
-      var t = TA_QK_DAYS.indexOf(m[2]); if (t < 0) return false;
-      var diff = (t - d0.getDay() + 7) % 7; if (diff === 0) diff = 7; out.date = plus(diff);
-    }) ||
-    take(/(^|\s)(?:غدا|غد|بكره|بكرا)(?=\s|$)/, function () { out.date = plus(1); }) ||
-    take(/(^|\s)اليوم(?=\s|$)/, function () { out.date = plus(0); }) ||
-    take(/(^|\s)(\d{1,2})[\/\-](\d{1,2})(?=\s|$)/, function (m) {
-      var dd = parseInt(m[2], 10), mm = parseInt(m[3], 10);
-      if (dd < 1 || dd > 31 || mm < 1 || mm > 12) return false;
-      var y = d0.getFullYear(), c = new Date(y, mm - 1, dd);
-      if (c.getTime() < d0.getTime()) c = new Date(y + 1, mm - 1, dd);
-      out.date = fmt(c);
-    });
-
-    // الوقت
-    take(/(^|\s)(?:الساعه\s*)?(\d{1,2})(?::(\d{2}))?\s*(صباحا|مساء|ظهرا|عصرا|ليلا|ص|م)(?=\s|$)/, function (m) {
-      var h = parseInt(m[2], 10), mi = m[3] ? parseInt(m[3], 10) : 0, ap = m[4];
-      if (h > 12 || mi > 59) return false;
-      if (ap === "ص" || ap === "صباحا") h = h % 12;
-      else { h = h % 12; h += 12; if (ap === "ظهرا" && m[2] === "12") h = 12; }
-      out.time = pad(h) + ":" + pad(mi);
-    }) ||
-    take(/(^|\s)الساعه\s*(\d{1,2})(?::(\d{2}))?(?=\s|$)/, function (m) {
-      var h = parseInt(m[2], 10), mi = m[3] ? parseInt(m[3], 10) : 0;
-      if (h > 23 || mi > 59) return false;
-      if (h >= 1 && h <= 7) h += 12; // ١–٧ تُفهم مساءً في العادة
-      out.time = pad(h) + ":" + pad(mi);
-    });
-
-    // الأولوية
-    take(/(^|\s)(?:عاجل\s*جدا|عاجل|مستعجل|طارئ)(?=\s|$)/, function () { out.priority = "urgent"; }) ||
-    take(/(^|\s)(?:مهم\s*جدا|مهم|عالي)(?=\s|$)/, function () { out.priority = "high"; }) ||
-    take(/(^|\s)(?:منخفض|بسيط|لاحقا|وقت\s*فراغ)(?=\s|$)/, function () { out.priority = "low"; });
-
-    // التكرار
-    take(/(^|\s)(?:كل\s*يوم|يوميا)(?=\s|$)/, function () { out.repeat = "daily"; }) ||
-    take(/(^|\s)(?:كل\s*اسبوع|اسبوعيا)(?=\s|$)/, function () { out.repeat = "weekly"; }) ||
-    take(/(^|\s)(?:كل\s*شهر|شهريا)(?=\s|$)/, function () { out.repeat = "monthly"; });
-
-    // التصنيف: وسم #… يُحذف من العنوان، والكلمة المجرّدة تُفهم دون حذفها
-    take(/(^|\s)#(\S+)/, function (m) {
-      var w = m[2];
-      for (var i = 0; i < TA_QK_CAT.length; i++) if (TA_QK_CAT[i].w.indexOf(w) >= 0) { out.category = TA_QK_CAT[i].k; return; }
-      for (var j = 0; j < TA_CATS.length; j++) if (taNorm(TA_CATS[j].label) === w) { out.category = TA_CATS[j].key; return; }
-      return false;
-    });
-    if (!out.category) {
-      var words = norm.split(/[\s،,.؛:!؟()]+/).filter(Boolean);
-      words = words.concat(words.map(function (w) { return w.indexOf("ال") === 0 ? w.slice(2) : w; }));
-      for (var a = 0; a < TA_QK_CAT.length && !out.category; a++)
-        for (var b = 0; b < TA_QK_CAT[a].w.length; b++)
-          if (words.indexOf(TA_QK_CAT[a].w[b]) >= 0) { out.category = TA_QK_CAT[a].k; break; }
-    }
-
-    // بناء العنوان بعد حذف المقاطع المفهومة
-    cuts.sort(function (x, y) { return y[0] - x[0]; });
-    var title = src;
-    cuts.forEach(function (c) { title = title.slice(0, c[0]) + " " + title.slice(c[1]); });
-    out.title = title.replace(/\s+/g, " ").trim();
-    return out;
-  }
-
-  // ---------- theme ----------
-  function taApplyTheme() {
-    var el = document.getElementById("tasks-app");
-    var mode = TA.theme;
-    if (mode === "auto") mode = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-    el.setAttribute("data-theme", mode);
-    var q = document.querySelector("#ta-theme-quick .msr");
-    if (q) q.textContent = mode === "dark" ? "light_mode" : "dark_mode";
-    Array.prototype.forEach.call(document.querySelectorAll("#ta-theme-seg button"), function (b) {
-      b.classList.toggle("on", b.getAttribute("data-th") === TA.theme);
-    });
-  }
-
-  // ---------- ring svg ----------
-  function taRing(el, pct, size, stroke, track, fill, txtColor) {
-    var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
-    el.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + track + '" stroke-width="' + stroke + '"/>' +
-      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + fill + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" style="transition:stroke-dashoffset .6s ease"/></svg>' +
-      '<div class="pct" style="color:' + txtColor + '">' + toAr(Math.round(pct)) + '%</div>';
-  }
-
-  // ---------- task card ----------
-  function taBuildCard(t) {
-    var cat = taCat(t.category), prio = taPrio(t.priority);
-    var card = document.createElement("div");
-    card.className = "ta-card" + (t.done ? " done" : "");
-    var inner = document.createElement("div"); inner.className = "ta-card-in";
-    var bar = document.createElement("div"); bar.className = "pbar"; bar.style.background = prio.color; card.appendChild(bar);
-
-    var chk = document.createElement("div"); chk.className = "ta-chk"; if (t.done) chk.style.background = prio.color, chk.style.borderColor = prio.color;
-    chk.innerHTML = '<span class="msr fill">check</span>';
-    chk.addEventListener("click", function (e) { e.stopPropagation(); taToggle(t, card); });
-    inner.appendChild(chk);
-
-    var body = document.createElement("div"); body.className = "ta-body-c";
-    var title = document.createElement("div"); title.className = "ta-title"; title.textContent = t.title; body.appendChild(title);
-    if (t.desc) { var d = document.createElement("div"); d.className = "ta-desc"; d.textContent = t.desc; body.appendChild(d); }
-    var meta = document.createElement("div"); meta.className = "ta-meta";
-    var cc = document.createElement("span"); cc.className = "ta-chip"; cc.style.color = cat.color; cc.style.background = cat.color + "1F";
-    cc.innerHTML = '<span class="msr">' + cat.icon + '</span>' + cat.label; meta.appendChild(cc);
-    if (t.date) {
-      var tm = document.createElement("span"); tm.className = "ta-time";
-      var overdue = !t.done && t.date < fmt(new Date());
-      if (overdue) tm.classList.add("overdue");
-      tm.innerHTML = '<span class="msr">event</span>' + taDateLabel(t.date) + (t.time ? " · " + taFmtTime(t.time) : "");
-      meta.appendChild(tm);
-    } else if (t.time) {
-      var tm2 = document.createElement("span"); tm2.className = "ta-time";
-      tm2.innerHTML = '<span class="msr">schedule</span>' + taFmtTime(t.time); meta.appendChild(tm2);
-    }
-    var pd = document.createElement("span"); pd.className = "ta-pdot"; pd.style.background = prio.color; pd.title = prio.label; meta.appendChild(pd);
-    body.appendChild(meta);
-    inner.appendChild(body);
-
-    var opts = document.createElement("div"); opts.className = "ta-opts"; opts.innerHTML = '<span class="msr">more_vert</span>';
-    opts.addEventListener("click", function (e) { e.stopPropagation(); taOpenMenu(t.id); });
-    inner.appendChild(opts);
-
-    var sw = document.createElement("div"); sw.className = "ta-swipe-bg";
-    sw.innerHTML = '<span class="sw sw-a"><span class="msr">task_alt</span>' + (t.done ? "إلغاء" : "إنجاز") + '</span>' +
-      '<span class="sw sw-b"><span class="msr">event_upcoming</span>تأجيل</span>';
-    card.appendChild(sw);
-    card.appendChild(inner);
-    taAttachSwipe(card, inner, t);
-    return card;
-  }
-
-  /* سحب الصف أفقيًا: يمينًا = إنجاز، يسارًا = تأجيل ليوم */
-  function taAttachSwipe(card, inner, t) {
-    var x0 = 0, y0 = 0, dx = 0, lock = null, active = false, ate = false;
-    inner.addEventListener("click", function () { if (ate) { ate = false; return; } taOpenSheet(t.id); });
-    if (!("ontouchstart" in window)) return;
-    inner.addEventListener("touchstart", function (e) {
-      if (e.touches.length !== 1) return;
-      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
-      dx = 0; lock = null; active = true; ate = false;
-      card.classList.add("swiping");
-    }, { passive: true });
-    inner.addEventListener("touchmove", function (e) {
-      if (!active) return;
-      var cx = e.touches[0].clientX - x0, cy = e.touches[0].clientY - y0;
-      if (lock === null) {
-        if (Math.abs(cx) > 10 && Math.abs(cx) > Math.abs(cy) + 4) lock = "x";
-        else if (Math.abs(cy) > 10) lock = "y";
-      }
-      if (lock !== "x") return;
-      e.preventDefault();
-      dx = Math.max(-110, Math.min(110, cx));
-      inner.style.transform = "translateX(" + dx + "px)";
-      card.classList.toggle("sw-r", dx > 14);
-      card.classList.toggle("sw-l", dx < -14);
-    }, { passive: false });
-    function end() {
-      if (!active) return; active = false;
-      card.classList.remove("swiping", "sw-r", "sw-l");
-      inner.style.transform = "";
-      var d = dx; dx = 0;
-      if (lock !== "x") return;
-      if (Math.abs(d) > 6) ate = true;
-      if (d >= 72) taToggle(taById(t.id) || t, card);
-      else if (d <= -72) taSnooze(t.id, 1);
-    }
-    inner.addEventListener("touchend", end);
-    inner.addEventListener("touchcancel", end);
-  }
-
-  function taToggle(t, card) {
-    var snap = JSON.stringify(TA.tasks), nid = TA.nid, msg;
-    if (!t.done) {
-      t.done = true; t.completedAt = Date.now();
-      var next = taSpawnRepeat(t);
-      msg = next ? "أُنجزت ✓ — التالية في " + taDateLabel(next.date) : "أُنجزت ✓ " + taShort(t.title, 20);
-      taSave();
-      if (card) {
-        card.classList.add("done", "completing", "leaving");
-        setTimeout(function () { taRenderCurrent(); }, 380);
-      } else taRenderCurrent();
-    } else {
-      t.done = false; t.completedAt = null; msg = "أُلغي الإنجاز"; taSave(); taRenderCurrent();
-    }
-    taSnack(msg, function () {
-      try { TA.tasks = JSON.parse(snap); } catch (e) { return; }
-      TA.nid = nid; taSave(); taRenderCurrent();
-    });
-  }
-  function taRenderCurrent() {
-    if (taView === "ta-home") taRenderHome();
-    else if (taView === "ta-cal") { taRenderCal(); if (taCalSel) taCalSelectDay(taCalSel); }
-    else if (taView === "ta-stats") taRenderStats();
-    if (taSheetId && document.getElementById("ta-sheet").classList.contains("open")) taRenderSheet();
-  }
-
-  // ---------- HOME ----------
-  function taRenderHome() {
-    var now = new Date(), h = now.getHours();
-    document.getElementById("ta-greet").textContent = h < 12 ? "صباح الخير،" : (h < 17 ? "طاب يومك،" : "مساء الخير،");
-    try { document.getElementById("ta-today-date").textContent = toAr(now.toLocaleDateString("ar", { weekday: "long", day: "numeric", month: "long" })); } catch (e) {}
-    var todayStr = fmt(now);
-    var todays = TA.tasks.filter(function (t) { return t.date === todayStr; });
-    var doneToday = todays.filter(function (t) { return t.done; }).length;
-    var pct = todays.length ? (doneToday / todays.length) * 100 : 0;
-    taRing(document.getElementById("ta-ring"), pct, 78, 8, "rgba(255,255,255,0.25)", "#fff", "#fff");
-    document.getElementById("ta-hero-title").textContent = todays.length ? ("مهام اليوم: " + toAr(todays.length)) : "لا مهام لليوم";
-    document.getElementById("ta-hero-sub").textContent = todays.length ? ("أنجزت " + toAr(doneToday) + " من " + toAr(todays.length) + " · تبقّى " + toAr(todays.length - doneToday)) : "استمتع بيومك، أو أضف مهمة جديدة ✦";
-
-    var overdue = TA.tasks.filter(function (t) { return !t.done && t.date && t.date < todayStr; }).length;
-    var weekEnd = fmt(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7));
-    var week = TA.tasks.filter(function (t) { return !t.done && t.date && t.date >= todayStr && t.date <= weekEnd; }).length;
-    var doneAll = TA.tasks.filter(function (t) { return t.done; }).length;
-    var stats = [
-      { ic: "today", c: "#A5793A", v: todays.length - doneToday, l: "مهام اليوم" },
-      { ic: "task_alt", c: "#3E8E2E", v: doneAll, l: "منجزة" },
-      { ic: "warning", c: "#B03A34", v: overdue, l: "متأخرة" },
-      { ic: "date_range", c: "#C08A2E", v: week, l: "هذا الأسبوع" }
-    ];
-    var sr = document.getElementById("ta-home-stats"); sr.innerHTML = "";
-    stats.forEach(function (s) {
-      var c = document.createElement("div"); c.className = "ta-stat";
-      c.innerHTML = '<div class="ic" style="background:' + s.c + '1F;color:' + s.c + '"><span class="msr">' + s.ic + '</span></div>' +
-        '<div><div class="v">' + toAr(s.v) + '</div><div class="l">' + s.l + '</div></div>';
-      sr.appendChild(c);
-    });
-
-    taRenderFilters(todayStr);
-    var wrap = document.getElementById("ta-home-sections"); wrap.innerHTML = "";
-
-    if (taFilter !== "all" || taQuery) {
-      var F = taFilterDef(taFilter);
-      var base = (taQuery && taFilter === "all") ? TA.tasks.slice() : TA.tasks.filter(function (t) { return F.fn(t, todayStr); });
-      var res = base.filter(taMatch).sort(taSort);
-      taSection(wrap, taQuery ? "search" : F.icon, taQuery ? "نتائج البحث" : F.label, res,
-        taQuery ? "لا نتائج مطابقة لبحثك" : "لا مهام في هذا التصنيف");
-      return;
-    }
-
-    var seen = {};
-    function pick(fn) { var a = TA.tasks.filter(function (t) { return !t.done && !seen[t.id] && fn(t); }); a.sort(taSort); a.forEach(function (t) { seen[t.id] = 1; }); return a; }
-    var late = pick(function (t) { return t.date && t.date < todayStr; });
-    var urgent = pick(function (t) { return t.priority === "urgent"; });
-    var todayOpen = pick(function (t) { return t.date === todayStr; });
-    var upcoming = pick(function (t) { return t.date && t.date > todayStr; });
-    var noDate = pick(function (t) { return !t.date; });
-    var finished = TA.tasks.filter(function (t) { return t.done && t.completedAt && fmt(new Date(t.completedAt)) === todayStr; })
-      .sort(function (a, b) { return b.completedAt - a.completedAt; });
-    if (late.length) taSection(wrap, "error", "متأخرة", late, "");
-    taSection(wrap, "priority_high", "عاجل جدًا", urgent, "لا مهام عاجلة");
-    taSection(wrap, "wb_sunny", "مهام اليوم", todayOpen, "لا مهام لليوم");
-    if (upcoming.length) taSection(wrap, "upcoming", "القادمة", upcoming, "");
-    if (noDate.length) taSection(wrap, "inbox", "بدون موعد", noDate, "");
-    if (finished.length) taSection(wrap, "task_alt", "أُنجزت اليوم", finished, "", "doneToday");
-  }
-  function taSection(wrap, icon, title, list, emptyTxt, ckey) {
-    var sec = document.createElement("div"); sec.className = "ta-sec";
-    var head = document.createElement("div"); head.className = "ta-sec-h" + (ckey ? " tap" : "");
-    head.innerHTML = '<div class="t"><span class="msr">' + icon + '</span>' + title + '</div>' +
-      '<div class="cx"><span class="c">' + toAr(list.length) + '</span>' + (ckey ? '<span class="msr">expand_more</span>' : '') + '</div>';
-    sec.appendChild(head);
-    var box = document.createElement("div"); box.className = "ta-sec-b";
-    if (!list.length) { var e = document.createElement("div"); e.className = "ta-empty"; e.textContent = emptyTxt; box.appendChild(e); }
-    else list.forEach(function (t) { box.appendChild(taBuildCard(t)); });
-    sec.appendChild(box);
-    if (ckey) {
-      if (!TA.collapsed) TA.collapsed = {};
-      if (TA.collapsed[ckey]) sec.classList.add("collapsed");
-      head.addEventListener("click", function () {
-        TA.collapsed[ckey] = !TA.collapsed[ckey];
-        sec.classList.toggle("collapsed", !!TA.collapsed[ckey]); taSave();
-      });
-    }
-    wrap.appendChild(sec);
-  }
-
-  // ---------- البحث والفلاتر ----------
-  var TA_FILTERS = [
-    { key: "all", label: "الكل", icon: "apps", fn: function (t) { return !t.done; } },
-    { key: "today", label: "اليوم", icon: "wb_sunny", fn: function (t, d) { return !t.done && t.date === d; } },
-    { key: "overdue", label: "متأخرة", icon: "error", fn: function (t, d) { return !t.done && t.date && t.date < d; } },
-    { key: "urgent", label: "عاجل جدًا", icon: "priority_high", fn: function (t) { return !t.done && t.priority === "urgent"; } },
-    { key: "nodate", label: "بدون موعد", icon: "inbox", fn: function (t) { return !t.done && !t.date; } },
-    { key: "done", label: "منجزة", icon: "task_alt", fn: function (t) { return t.done; } }
-  ];
-  function taFilterDef(k) { for (var i = 0; i < TA_FILTERS.length; i++) if (TA_FILTERS[i].key === k) return TA_FILTERS[i]; return TA_FILTERS[0]; }
-  function taMatch(t) {
-    if (!taQuery) return true;
-    var q = taNorm(taQuery).toLowerCase();
-    var hay = taNorm([t.title, t.desc, t.notes, taCat(t.category).label, taPrio(t.priority).label,
-      (t.subtasks || []).map(function (s) { return s.text; }).join(" ")].join(" ")).toLowerCase();
-    return hay.indexOf(q) >= 0;
-  }
-  function taRenderFilters(todayStr) {
-    var row = document.getElementById("ta-filters"); if (!row) return;
-    var keep = row.scrollLeft;
-    row.innerHTML = "";
-    TA_FILTERS.forEach(function (f) {
-      var n = TA.tasks.filter(function (t) { return f.fn(t, todayStr); }).length;
-      var b = document.createElement("div"); b.className = "ta-fl" + (f.key === taFilter ? " on" : "");
-      b.innerHTML = '<span class="msr">' + f.icon + '</span>' + f.label + (n ? '<span class="n">' + toAr(n) + '</span>' : '');
-      b.addEventListener("click", function () { taFilter = (taFilter === f.key && f.key !== "all") ? "all" : f.key; taRenderHome(); });
-      row.appendChild(b);
-    });
-    row.scrollLeft = keep;
-  }
-
-  // ---------- الإضافة السريعة ----------
-  function taQuickPreview() {
-    var inp = document.getElementById("ta-qa-in"), pv = document.getElementById("ta-qa-pv"), go = document.getElementById("ta-qa-go");
-    if (!inp) return;
-    var r = taParseQuick(inp.value);
-    pv.innerHTML = "";
-    go.classList.toggle("on", !!(r && r.title));
-    if (!r) return;
-    var chips = [];
-    if (r.date) chips.push({ ic: "event", tx: taDateLabel(r.date) });
-    if (r.time) chips.push({ ic: "schedule", tx: taFmtTime(r.time) });
-    if (r.repeat) chips.push({ ic: "repeat", tx: (TA_REPEATS.filter(function (x) { return x.key === r.repeat; })[0] || {}).label });
-    chips.forEach(function (c) {
-      var s = document.createElement("span"); s.className = "ta-chip pri";
-      s.innerHTML = '<span class="msr">' + c.ic + '</span>' + c.tx; pv.appendChild(s);
-    });
-    if (r.priority) {
-      var p = taPrio(r.priority), sp = document.createElement("span");
-      sp.className = "ta-chip"; sp.style.color = "#fff"; sp.style.background = p.color;
-      sp.innerHTML = '<span class="msr">flag</span>' + p.label; pv.appendChild(sp);
-    }
-    if (r.category) {
-      var c2 = taCat(r.category), sc = document.createElement("span");
-      sc.className = "ta-chip"; sc.style.color = c2.color; sc.style.background = c2.color + "1F";
-      sc.innerHTML = '<span class="msr">' + c2.icon + '</span>' + c2.label; pv.appendChild(sc);
-    }
-  }
-  function taQuickAdd() {
-    var inp = document.getElementById("ta-qa-in");
-    var r = taParseQuick(inp.value);
-    if (!r || !r.title) { inp.focus(); return; }
-    var snap = JSON.stringify(TA.tasks), nid = TA.nid;
-    var t = {
-      id: "k" + (TA.nid++), title: r.title, desc: "", done: false, date: r.date, time: r.time,
-      priority: r.priority || "med", category: r.category || "home", repeat: r.repeat || "none",
-      reminder: !!r.time, notes: "", subtasks: [], created: Date.now(), completedAt: null
-    };
-    TA.tasks.push(t); taSave();
-    inp.value = ""; taQuickPreview();
-    taFilter = "all"; taQuery = ""; taSyncSearchUI();
-    taRenderHome();
-    taSnack("أُضيفت ✓ " + taShort(t.title, 20) + (t.date ? " · " + taDateLabel(t.date) : ""), function () {
-      try { TA.tasks = JSON.parse(snap); } catch (e) { return; }
-      TA.nid = nid; taSave(); taRenderCurrent();
-    });
-  }
-  function taSyncSearchUI() {
-    var box = document.getElementById("ta-search"), inp = document.getElementById("ta-search-in");
-    if (!box) return;
-    if (inp && inp.value !== taQuery) inp.value = taQuery;
-    if (!taQuery) box.classList.remove("on");
-  }
-
-  // ---------- ADD / EDIT ----------
-  function taRenderChips() {
-    var pc = document.getElementById("ta-f-prio"); pc.innerHTML = "";
-    TA_PRIOS.forEach(function (p) {
-      var b = document.createElement("div"); b.className = "ta-opt" + (p.key === taNewPrio ? " on" : "");
-      if (p.key === taNewPrio) { b.style.background = p.color; b.style.borderColor = p.color; }
-      b.innerHTML = '<span class="pd" style="background:' + (p.key === taNewPrio ? "#fff" : p.color) + '"></span>' + p.label;
-      b.addEventListener("click", function () { taNewPrio = p.key; taRenderChips(); });
-      pc.appendChild(b);
-    });
-    var cc = document.getElementById("ta-f-cat"); cc.innerHTML = "";
-    TA_CATS.forEach(function (c) {
-      var b = document.createElement("div"); b.className = "ta-opt ta-cat-opt" + (c.key === taNewCat ? " on" : "");
-      if (c.key === taNewCat) b.style.background = c.color;
-      b.innerHTML = '<span class="msr" style="color:' + (c.key === taNewCat ? "#fff" : c.color) + '">' + c.icon + '</span>' + c.label;
-      b.addEventListener("click", function () { taNewCat = c.key; taRenderChips(); });
-      cc.appendChild(b);
-    });
-    var rc = document.getElementById("ta-f-rep"); rc.innerHTML = "";
-    TA_REPEATS.forEach(function (r) {
-      var b = document.createElement("div"); b.className = "ta-opt" + (r.key === taNewRep ? " on" : "");
-      if (r.key === taNewRep) { b.style.background = "var(--pri)"; b.style.borderColor = "var(--pri)"; b.style.color = "#fff"; }
-      b.textContent = r.label;
-      b.addEventListener("click", function () { taNewRep = r.key; taRenderChips(); });
-      rc.appendChild(b);
-    });
-    document.getElementById("ta-f-remind").classList.toggle("on", taNewRemind);
-  }
-  function taOpenAdd(editId) {
-    taEditId = editId || null;
-    document.getElementById("ta-add-h").textContent = taEditId ? "تعديل المهمة" : "مهمة جديدة";
-    if (taEditId) {
-      var t = taById(taEditId);
-      document.getElementById("ta-f-title").value = t.title;
-      document.getElementById("ta-f-desc").value = t.desc || "";
-      document.getElementById("ta-f-date").value = t.date || "";
-      document.getElementById("ta-f-time").value = t.time || "";
-      document.getElementById("ta-f-notes").value = t.notes || "";
-      taNewPrio = t.priority; taNewCat = t.category; taNewRep = t.repeat || "none"; taNewRemind = !!t.reminder;
-    } else {
-      document.getElementById("ta-f-title").value = ""; document.getElementById("ta-f-desc").value = "";
-      document.getElementById("ta-f-date").value = ""; document.getElementById("ta-f-time").value = "";
-      document.getElementById("ta-f-notes").value = "";
-      taNewPrio = "med"; taNewCat = "home"; taNewRep = "none"; taNewRemind = false;
-    }
-    taRenderChips();
-    taSwitch("ta-add");
-  }
-  function taSaveForm() {
-    var title = document.getElementById("ta-f-title").value.trim();
-    if (!title) { document.getElementById("ta-f-title").focus(); return; }
-    var data = {
-      title: title, desc: document.getElementById("ta-f-desc").value.trim(),
-      date: document.getElementById("ta-f-date").value || null, time: document.getElementById("ta-f-time").value || null,
-      priority: taNewPrio, category: taNewCat, repeat: taNewRep, reminder: taNewRemind,
-      notes: document.getElementById("ta-f-notes").value.trim()
-    };
-    if (taEditId) { var t = taById(taEditId); for (var k in data) t[k] = data[k]; }
-    else {
-      data.id = "k" + (TA.nid++); data.done = false; data.subtasks = []; data.created = Date.now(); data.completedAt = null;
-      TA.tasks.push(data);
-    }
-    taSave(); taEditId = null;
-    taSwitch("ta-home"); taRenderHome();
-  }
-
-  // ---------- OPTIONS MENU ----------
-  function taOpenMenu(id) {
-    taMenuId = id; var t = taById(id);
-    var menu = document.getElementById("ta-menu");
-    menu.innerHTML = '<div class="grip"></div>' +
-      '<div class="ta-menu-i" data-a="open"><span class="msr">open_in_full</span> فتح التفاصيل</div>' +
-      '<div class="ta-menu-i" data-a="edit"><span class="msr">edit</span> تعديل</div>' +
-      '<div class="ta-menu-i" data-a="done"><span class="msr">' + (t.done ? "undo" : "task_alt") + '</span> ' + (t.done ? "إلغاء الإنجاز" : "وضع كمنجزة") + '</div>' +
-      (t.done ? '' :
-        '<div class="ta-menu-i" data-a="sn1"><span class="msr">event_upcoming</span> تأجيل إلى الغد</div>' +
-        '<div class="ta-menu-i" data-a="sn2"><span class="msr">next_week</span> تأجيل يومين</div>' +
-        '<div class="ta-menu-i" data-a="sn7"><span class="msr">date_range</span> تأجيل أسبوعًا</div>') +
-      '<div class="ta-menu-i" data-a="dup"><span class="msr">content_copy</span> إنشاء نسخة منها</div>' +
-      '<div class="ta-menu-i danger" data-a="del"><span class="msr">delete</span> حذف</div>';
-    Array.prototype.forEach.call(menu.querySelectorAll(".ta-menu-i"), function (el) {
-      el.addEventListener("click", function () {
-        var a = el.getAttribute("data-a"); taCloseMenu();
-        if (a === "open") taOpenSheet(id);
-        else if (a === "edit") taOpenAdd(id);
-        else if (a === "done") { var tt = taById(id); if (tt) taToggle(tt, null); }
-        else if (a === "sn1") taSnooze(id, 1);
-        else if (a === "sn2") taSnooze(id, 2);
-        else if (a === "sn7") taSnooze(id, 7);
-        else if (a === "dup") {
-          taAct("أُنشئت نسخة من المهمة", function () {
-            var o = taById(id); if (!o) return;
-            TA.tasks.push({ id: "k" + (TA.nid++), title: o.title, desc: o.desc || "", done: false, date: o.date, time: o.time,
-              priority: o.priority, category: o.category, repeat: o.repeat || "none", reminder: !!o.reminder, notes: o.notes || "",
-              subtasks: (o.subtasks || []).map(function (s) { return { text: s.text, done: false }; }),
-              created: Date.now(), completedAt: null });
-          });
-        }
-        else if (a === "del") {
-          var nm = taShort((taById(id) || {}).title, 20);
-          if (taSheetId === id) taCloseSheet();
-          taAct("حُذفت «" + nm + "»", function () { TA.tasks = TA.tasks.filter(function (x) { return x.id !== id; }); });
-        }
-      });
-    });
-    document.getElementById("ta-menu-scrim").classList.add("open");
-  }
-  function taCloseMenu() { document.getElementById("ta-menu-scrim").classList.remove("open"); }
-
-  // ---------- DETAIL SHEET ----------
-  function taOpenSheet(id) { taSheetId = id; taRenderSheet(); document.getElementById("ta-sheet").classList.add("open"); }
-  function taCloseSheet() { document.getElementById("ta-sheet").classList.remove("open"); taSheetId = null; }
-  function taRenderSheet() {
-    var t = taById(taSheetId); if (!t) { taCloseSheet(); return; }
-    var cat = taCat(t.category), prio = taPrio(t.priority);
-    var b = document.getElementById("ta-sheet-body"); b.innerHTML = "";
-    var title = document.createElement("div"); title.className = "ta-d-title" + (t.done ? " done" : ""); title.textContent = t.title; b.appendChild(title);
-    var meta = document.createElement("div"); meta.className = "ta-d-meta";
-    meta.innerHTML = '<span class="ta-chip" style="color:' + cat.color + ';background:' + cat.color + '1F"><span class="msr">' + cat.icon + '</span>' + cat.label + '</span>' +
-      '<span class="ta-chip" style="color:#fff;background:' + prio.color + '"><span class="msr">flag</span>' + prio.label + '</span>' +
-      (t.date ? '<span class="ta-time"><span class="msr">event</span>' + taDateLabel(t.date) + (t.time ? " · " + taFmtTime(t.time) : "") + '</span>' : (t.time ? '<span class="ta-time"><span class="msr">schedule</span>' + taFmtTime(t.time) + '</span>' : '')) +
-      (t.repeat && t.repeat !== "none" ? '<span class="ta-time"><span class="msr">repeat</span>' + (TA_REPEATS.filter(function(r){return r.key===t.repeat;})[0]||{}).label + '</span>' : '');
-    b.appendChild(meta);
-
-    if (t.desc) { var db = document.createElement("div"); db.className = "ta-d-block";
-      db.innerHTML = '<div class="bh"><span class="msr">notes</span> الوصف</div><div class="ta-d-desc"></div>';
-      db.querySelector(".ta-d-desc").textContent = t.desc; b.appendChild(db); }
-
-    // subtasks
-    var sb = document.createElement("div"); sb.className = "ta-d-block";
-    if (!t.subtasks) t.subtasks = [];
-    var doneN = t.subtasks.filter(function (s) { return s.done; }).length;
-    var pctS = t.subtasks.length ? Math.round(doneN / t.subtasks.length * 100) : 0;
-    var head = '<div class="bh"><span class="msr">checklist</span> المهام الفرعية (' + toAr(doneN) + '/' + toAr(t.subtasks.length) + ')</div>';
-    var barHtml = t.subtasks.length ? '<div class="ta-subbar"><span style="width:' + pctS + '%"></span></div>' : '';
-    sb.innerHTML = head + barHtml;
-    t.subtasks.forEach(function (s, idx) {
-      var row = document.createElement("div"); row.className = "ta-sub" + (s.done ? " done" : "");
-      var c = document.createElement("div"); c.className = "sc"; c.addEventListener("click", function () { s.done = !s.done; taSave(); taRenderSheet(); });
-      var st = document.createElement("div"); st.className = "st"; st.textContent = s.text;
-      var x = document.createElement("span"); x.className = "sx msr"; x.textContent = "close";
-      x.addEventListener("click", function () { t.subtasks.splice(idx, 1); taSave(); taRenderSheet(); });
-      row.appendChild(c); row.appendChild(st); row.appendChild(x); sb.appendChild(row);
-    });
-    var addRow = document.createElement("div"); addRow.className = "ta-sub-add";
-    var ai = document.createElement("input"); ai.type = "text"; ai.placeholder = "أضف مهمة فرعية...";
-    ai.addEventListener("keydown", function (e) { if (e.key === "Enter" && ai.value.trim()) { t.subtasks.push({ text: ai.value.trim(), done: false }); taSave(); taRenderSheet(); } });
-    var ab = document.createElement("div"); ab.className = "ta-opts"; ab.innerHTML = '<span class="msr" style="color:var(--pri)">add_circle</span>';
-    ab.addEventListener("click", function () { if (ai.value.trim()) { t.subtasks.push({ text: ai.value.trim(), done: false }); taSave(); taRenderSheet(); } });
-    addRow.appendChild(ai); addRow.appendChild(ab); sb.appendChild(addRow);
-    b.appendChild(sb);
-
-    // notes
-    var nb = document.createElement("div"); nb.className = "ta-d-block";
-    nb.innerHTML = '<div class="bh"><span class="msr">sticky_note_2</span> ملاحظات</div>';
-    var na = document.createElement("textarea"); na.className = "ta-input"; na.style.minHeight = "44px"; na.placeholder = "اكتب ملاحظة..."; na.value = t.notes || "";
-    na.addEventListener("change", function () { t.notes = na.value; taSave(); });
-    nb.appendChild(na); b.appendChild(nb);
-
-    // activity log
-    var lb = document.createElement("div"); lb.className = "ta-d-block";
-    var created = t.created ? new Date(t.created) : null;
-    var logHtml = '<div class="bh"><span class="msr">history</span> سجل النشاط</div><div class="ta-log">';
-    if (created) { try { logHtml += "• أُنشئت: " + toAr(created.toLocaleDateString("ar", { day: "numeric", month: "long" })) + "<br>"; } catch (e) {} }
-    if (t.done && t.completedAt) { try { logHtml += "• اكتملت: " + toAr(new Date(t.completedAt).toLocaleDateString("ar", { day: "numeric", month: "long" })); } catch (e) {} }
-    if (!t.done) logHtml += "• الحالة: قيد التنفيذ";
-    lb.innerHTML = logHtml + "</div>"; b.appendChild(lb);
-
-    // actions
-    var act = document.createElement("div"); act.className = "ta-d-actions";
-    var dn = document.createElement("button"); dn.className = "ta-d-btn done"; dn.style.background = t.done ? "var(--muted)" : "var(--ok)";
-    dn.innerHTML = '<span class="msr">' + (t.done ? "undo" : "task_alt") + '</span>' + (t.done ? "إلغاء الإنجاز" : "إنجاز المهمة");
-    dn.addEventListener("click", function () { taToggle(t, null); taRenderSheet(); });
-    var del = document.createElement("button"); del.className = "ta-d-btn del"; del.innerHTML = '<span class="msr">delete</span>';
-    del.addEventListener("click", function () {
-      var id = t.id, nm = taShort(t.title, 20); taCloseSheet();
-      taAct("حُذفت «" + nm + "»", function () { TA.tasks = TA.tasks.filter(function (x) { return x.id !== id; }); });
-    });
-    act.appendChild(dn); act.appendChild(del); b.appendChild(act);
-  }
-
-  // ---------- CALENDAR ----------
-  function taTasksOn(ds) { return TA.tasks.filter(function (t) { return t.date === ds; }); }
-  function taRenderCal() {
-    var greg = new Date(taCalY, taCalM, 1);
-    document.getElementById("ta-cal-g").textContent = toAr(greg.toLocaleDateString("ar", { month: "long", year: "numeric" }));
-    if (TA_HJ_MY) { try { var a = TA_HJ_MY.format(greg), z = TA_HJ_MY.format(new Date(taCalY, taCalM + 1, 0));
-      document.getElementById("ta-cal-hj").textContent = a === z ? a : a + " – " + z; } catch (e) {} }
-    var grid = document.getElementById("ta-cal-grid"); grid.innerHTML = "";
-    var firstCol = (greg.getDay() + 1) % 7, days = new Date(taCalY, taCalM + 1, 0).getDate(), todayStr = fmt(new Date());
-    for (var b = 0; b < firstCol; b++) { var bl = document.createElement("div"); bl.className = "ta-cell blank"; grid.appendChild(bl); }
-    for (var d = 1; d <= days; d++) {
-      (function (d) {
-        var cd = new Date(taCalY, taCalM, d), ds = fmt(cd), on = taTasksOn(ds);
-        var cell = document.createElement("div"); cell.className = "ta-cell" + (ds === todayStr ? " today" : "") + (ds === taCalSel ? " sel" : "");
-        var g = '<div class="cg">' + toAr(d) + '</div>';
-        var hj = ""; if (TA_HJ_D) { try { hj = '<div class="ch">' + TA_HJ_D.format(cd) + '</div>'; } catch (e) {} }
-        cell.innerHTML = g + hj;
-        if (on.length) {
-          var dots = document.createElement("div"); dots.className = "dots";
-          var shown = {};
-          on.slice(0, 3).forEach(function (t) { var col = taPrio(t.priority).color; var i = document.createElement("i"); i.style.background = col; dots.appendChild(i); });
-          cell.appendChild(dots);
-        }
-        cell.addEventListener("click", function () { taCalSelectDay(ds); });
-        grid.appendChild(cell);
-      })(d);
-    }
-  }
-  function taCalSelectDay(ds) {
-    taCalSel = ds; taRenderCal();
-    var wrap = document.getElementById("ta-cal-day"); wrap.innerHTML = "";
-    var p = ds.split("-").map(Number), dObj = new Date(p[0], p[1] - 1, p[2]);
-    var hd = document.createElement("div"); hd.className = "dh";
-    var hj = ""; if (TA_HJ_D && TA_HJ_MY) { try { hj = " — " + TA_HJ_D.format(dObj) + " " + TA_HJ_MY.format(dObj); } catch (e) {} }
-    try { hd.textContent = toAr(dObj.toLocaleDateString("ar", { weekday: "long", day: "numeric", month: "long" })) + hj; } catch (e) {}
-    wrap.appendChild(hd);
-    var on = taTasksOn(ds);
-    if (!on.length) { var e = document.createElement("div"); e.className = "ta-empty"; e.textContent = "لا مهام في هذا اليوم"; wrap.appendChild(e); }
-    else on.forEach(function (t) { wrap.appendChild(taBuildCard(t)); });
-  }
-  function taCalShift(delta) {
-    taCalM += delta; if (taCalM < 0) { taCalM = 11; taCalY--; } else if (taCalM > 11) { taCalM = 0; taCalY++; }
-    taCalSel = null; document.getElementById("ta-cal-day").innerHTML = ""; taRenderCal();
-  }
-
-  // ---------- STATS ----------
-  function taRenderStats() {
-    var now = new Date(), todayStr = fmt(now);
-    var todays = TA.tasks.filter(function (t) { return t.date === todayStr; });
-    var doneAll = TA.tasks.filter(function (t) { return t.done; }).length;
-    var overdue = TA.tasks.filter(function (t) { return !t.done && t.date && t.date < todayStr; }).length;
-    var weekEnd = fmt(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7));
-    var week = TA.tasks.filter(function (t) { return t.date && t.date >= todayStr && t.date <= weekEnd; }).length;
-    var cards = [
-      { ic: "today", c: "#A5793A", v: todays.length, l: "مهام اليوم" },
-      { ic: "task_alt", c: "#3E8E2E", v: doneAll, l: "منجزة" },
-      { ic: "warning", c: "#B03A34", v: overdue, l: "متأخرة" },
-      { ic: "date_range", c: "#C08A2E", v: week, l: "هذا الأسبوع" }
-    ];
-    var g = document.getElementById("ta-stats-cards"); g.innerHTML = "";
-    cards.forEach(function (s) { var c = document.createElement("div"); c.className = "ta-stat";
-      c.innerHTML = '<div class="ic" style="background:' + s.c + '1F;color:' + s.c + '"><span class="msr">' + s.ic + '</span></div><div><div class="v">' + toAr(s.v) + '</div><div class="l">' + s.l + '</div></div>'; g.appendChild(c); });
-
-    var total = TA.tasks.length, done = doneAll, pending = total - done;
-    var el = document.getElementById("ta-donut");
-    var r = 52, c = 2 * Math.PI * r, donePart = total ? c * (done / total) : 0;
-    el.innerHTML = '<svg width="120" height="120" viewBox="0 0 120 120">' +
-      '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--surface2)" stroke-width="15"/>' +
-      '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--ok)" stroke-width="15" stroke-linecap="round" stroke-dasharray="' + donePart + ' ' + (c - donePart) + '" style="transition:stroke-dasharray .6s ease"/></svg>' +
-      '<div class="mid"><div class="n">' + toAr(total ? Math.round(done / total * 100) : 0) + '%</div><div class="l">مكتمل</div></div>';
-    document.getElementById("ta-donut-leg").innerHTML =
-      '<div class="ta-leg-i"><span class="d" style="background:var(--ok)"></span> منجزة <b>' + toAr(done) + '</b></div>' +
-      '<div class="ta-leg-i"><span class="d" style="background:var(--surface2)"></span> قيد التنفيذ <b>' + toAr(pending) + '</b></div>' +
-      '<div class="ta-leg-i"><span class="d" style="background:var(--pri)"></span> الإجمالي <b>' + toAr(total) + '</b></div>';
-
-    // weekly bars (last 7 days completed)
-    var bars = document.getElementById("ta-bars"); bars.innerHTML = "";
-    var counts = [], max = 1, labels = [];
-    for (var i = 6; i >= 0; i--) {
-      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      var dstr = fmt(day);
-      var n = TA.tasks.filter(function (t) { return t.done && t.completedAt && fmt(new Date(t.completedAt)) === dstr; }).length;
-      counts.push(n); if (n > max) max = n;
-      labels.push(toAr(day.toLocaleDateString("ar", { weekday: "narrow" })) || "");
-    }
-    counts.forEach(function (n, i) {
-      var col = document.createElement("div"); col.className = "ta-bar-c";
-      col.innerHTML = '<div class="bv">' + (n ? toAr(n) : "") + '</div><div class="ta-bar" style="height:' + (n / max * 100) + '%"></div><div class="bl">' + labels[i] + '</div>';
-      bars.appendChild(col);
-    });
-
-    // monthly %
-    var mStart = fmt(new Date(now.getFullYear(), now.getMonth(), 1));
-    var mTasks = TA.tasks.filter(function (t) { return t.date && t.date >= mStart && t.date <= fmt(new Date(now.getFullYear(), now.getMonth() + 1, 0)); });
-    var mDone = mTasks.filter(function (t) { return t.done; }).length;
-    var mp = mTasks.length ? Math.round(mDone / mTasks.length * 100) : 0;
-    document.getElementById("ta-month-bar").style.width = mp + "%";
-    document.getElementById("ta-month-txt").textContent = "أنجزت " + toAr(mDone) + " من " + toAr(mTasks.length) + " مهمة هذا الشهر (" + toAr(mp) + "%)";
-  }
-
-  // ---------- nav / switch ----------
-  function taSwitch(view) {
-    taView = view;
-    Array.prototype.forEach.call(document.querySelectorAll(".ta-view"), function (v) { v.classList.toggle("on", v.id === view); });
-    Array.prototype.forEach.call(document.querySelectorAll(".ta-nav-i"), function (n) { n.classList.toggle("on", n.getAttribute("data-view") === view); });
-    document.getElementById("ta-body").scrollTop = 0;
-    if (view === "ta-home") taRenderHome();
-    else if (view === "ta-cal") { if (taCalY === undefined) { var n = new Date(); taCalY = n.getFullYear(); taCalM = n.getMonth(); } taRenderCal(); }
-    else if (view === "ta-stats") taRenderStats();
-    else if (view === "ta-settings") taLoadVisitors();
-  }
-
-  // ---------- نسخة احتياطية: تصدير/استيراد كل بيانات الموقع ----------
-  function taBackupMsg(txt) { var el = document.getElementById("ta-backup-s"); if (el) el.textContent = txt; }
-  function taExportBackup() {
+  // ---------- الإعدادات: نسخة احتياطية + زوّار الموقع + استثناء هذا الجهاز من العدّ ----------
+  function backupMsg(txt) { var el = document.getElementById("st-backup-s"); if (el) el.textContent = txt; }
+  function exportBackup() {
     var data = {}, n = 0;
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (k && k.indexOf("abusaad_") === 0) { data[k] = localStorage.getItem(k); n++; }
       }
-    } catch (e) { taBackupMsg("تعذّر قراءة البيانات"); return; }
+    } catch (e) { backupMsg("تعذّر قراءة البيانات"); return; }
     var payload = { app: "abu-saad", version: (typeof APP_VERSION !== "undefined" ? APP_VERSION : ""), exported: new Date().toISOString(), data: data };
     try {
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -2285,37 +1020,37 @@
       a.href = url; a.download = "abu-saad-backup-" + fmt(new Date()) + ".json";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      taBackupMsg("تم تصدير " + toAr(n) + " عنصرًا ✓");
-    } catch (e) { taBackupMsg("تعذّر إنشاء الملف"); }
+      backupMsg("تم تصدير " + toAr(n) + " عنصرًا ✓");
+    } catch (e) { backupMsg("تعذّر إنشاء الملف"); }
   }
-  function taImportBackup(file) {
+  function importBackup(file) {
     if (!file) return;
     var reader = new FileReader();
     reader.onload = function (e) {
       var payload = null;
       try { payload = JSON.parse(e.target.result); } catch (err) {}
-      if (!payload || !payload.data || typeof payload.data !== "object") { taBackupMsg("الملف غير صالح — اختر ملف نسخة احتياطية"); return; }
+      if (!payload || !payload.data || typeof payload.data !== "object") { backupMsg("الملف غير صالح — اختر ملف نسخة احتياطية"); return; }
       var keys = Object.keys(payload.data).filter(function (k) { return k.indexOf("abusaad_") === 0; });
-      if (!keys.length) { taBackupMsg("لا توجد بيانات في هذا الملف"); return; }
+      if (!keys.length) { backupMsg("لا توجد بيانات في هذا الملف"); return; }
       var when = "";
       try { when = new Date(payload.exported).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric" }); } catch (err) {}
-      if (!window.confirm("سيتم استبدال بياناتك الحالية بنسخة " + (when ? toAr(when) : "الملف") + " (" + toAr(keys.length) + " عنصرًا).\nهل تريد المتابعة؟")) { taBackupMsg("أُلغي الاستيراد"); return; }
+      if (!window.confirm("سيتم استبدال بياناتك الحالية بنسخة " + (when ? toAr(when) : "الملف") + " (" + toAr(keys.length) + " عنصرًا).\nهل تريد المتابعة؟")) { backupMsg("أُلغي الاستيراد"); return; }
       try {
         keys.forEach(function (k) { localStorage.setItem(k, payload.data[k]); });
-      } catch (err) { taBackupMsg("تعذّر حفظ البيانات"); return; }
-      taBackupMsg("تم الاستيراد ✓ جارٍ إعادة التحميل…");
+      } catch (err) { backupMsg("تعذّر حفظ البيانات"); return; }
+      backupMsg("تم الاستيراد ✓ جارٍ إعادة التحميل…");
       setTimeout(function () { location.reload(); }, 900);
     };
-    reader.onerror = function () { taBackupMsg("تعذّر قراءة الملف"); };
+    reader.onerror = function () { backupMsg("تعذّر قراءة الملف"); };
     reader.readAsText(file);
   }
 
   // عدّاد الزوّار من GoatCounter (نقطة عامة بلا رموز سرية)
-  var taVisitorsLoaded = false;
-  function taLoadVisitors(force) {
-    var el = document.getElementById("ta-visitors"); if (!el) return;
-    if (taVisitorsLoaded && !force) return;
-    taVisitorsLoaded = true;
+  var visitorsLoaded = false;
+  function loadVisitors(force) {
+    var el = document.getElementById("st-visitors"); if (!el) return;
+    if (visitorsLoaded && !force) return;
+    visitorsLoaded = true;
     el.textContent = "جارٍ التحميل…";
     fetch("https://abusaad.goatcounter.com/counter/TOTAL.json", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -2325,115 +1060,50 @@
         if (!total) { el.textContent = "لا توجد زيارات بعد"; return; }
         el.textContent = toAr(total) + " زيارة" + (uniq ? " · " + toAr(uniq) + " زائر" : "");
       })
-      .catch(function () { taVisitorsLoaded = false; el.textContent = "غير متاح — فعّل «عدّاد الزوّار» في إعدادات GoatCounter"; });
+      .catch(function () { visitorsLoaded = false; el.textContent = "غير متاح — فعّل «عدّاد الزوّار» في إعدادات GoatCounter"; });
   }
 
-  // ---------- تنبيه داخل التطبيق للمهام المستحقة (يعمل والصفحة مفتوحة) ----------
-  var taAlerted = {};
-  function taHm(s) { var p = String(s).split(":"); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
-  function taCheckReminders() {
-    var now = new Date(), ds = fmt(now), nowM = now.getHours() * 60 + now.getMinutes();
-    for (var i = 0; i < TA.tasks.length; i++) {
-      var t = TA.tasks[i];
-      if (t.done || !t.reminder || !t.time || t.date !== ds || taAlerted[t.id]) continue;
-      var diff = nowM - taHm(t.time);
-      if (diff < 0 || diff > 60) continue;
-      taAlerted[t.id] = 1;
-      taSnack("🔔 حان وقت: " + taShort(t.title, 26) + " — " + taFmtTime(t.time), null);
-      break;
-    }
-  }
+  function initSettings() {
+    var modal = document.getElementById("settings-modal");
+    var chip = document.getElementById("settings-chip");
+    if (!modal || !chip) return;
+    function open() { modal.style.display = "flex"; loadVisitors(); }
+    function close() { modal.style.display = "none"; }
+    chip.addEventListener("click", open);
+    chip.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    document.getElementById("settings-close").addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.style.display === "flex") close(); });
 
-  function initTasksApp() {
-    document.getElementById("ta-ver").textContent = "الإصدار " + (typeof APP_VERSION !== "undefined" ? APP_VERSION : "");
-    Array.prototype.forEach.call(document.querySelectorAll(".ta-nav-i"), function (n) {
-      n.addEventListener("click", function () { taSwitch(n.getAttribute("data-view")); });
+    document.getElementById("st-export").addEventListener("click", exportBackup);
+    document.getElementById("st-import-btn").addEventListener("click", function () { document.getElementById("st-import-file").click(); });
+    document.getElementById("st-import-file").addEventListener("change", function () {
+      if (this.files && this.files[0]) importBackup(this.files[0]);
+      this.value = "";
     });
-    document.getElementById("ta-nav-add").addEventListener("click", function () { taOpenAdd(null); });
-    document.getElementById("ta-f-save").addEventListener("click", taSaveForm);
-    document.getElementById("ta-f-cancel").addEventListener("click", function () { taEditId = null; taSwitch("ta-home"); });
-    document.getElementById("ta-f-remind").addEventListener("click", function () { taNewRemind = !taNewRemind; this.classList.toggle("on", taNewRemind); });
-    document.getElementById("ta-cal-prev").addEventListener("click", function () { taCalShift(-1); });
-    document.getElementById("ta-cal-next").addEventListener("click", function () { taCalShift(1); });
-    document.getElementById("ta-sheet-back").addEventListener("click", taCloseSheet);
-    document.getElementById("ta-sheet-opts").addEventListener("click", function () { if (taSheetId) taOpenMenu(taSheetId); });
-    document.getElementById("ta-menu-scrim").addEventListener("click", function (e) { if (e.target === this) taCloseMenu(); });
-    document.getElementById("ta-theme-quick").addEventListener("click", function () {
-      TA.theme = (document.getElementById("tasks-app").getAttribute("data-theme") === "dark") ? "light" : "dark"; taSave(); taApplyTheme();
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("#ta-theme-seg button"), function (b) {
-      b.addEventListener("click", function () { TA.theme = b.getAttribute("data-th"); taSave(); taApplyTheme(); });
-    });
-    document.getElementById("ta-set-clear").addEventListener("click", function () {
-      var n = TA.tasks.filter(function (t) { return t.done; }).length;
-      if (!n) { taSnack("لا توجد مهام منجزة", null); return; }
-      taAct("حُذفت " + toAr(n) + " مهمة منجزة", function () { TA.tasks = TA.tasks.filter(function (t) { return !t.done; }); });
-    });
-    document.getElementById("ta-visitors-refresh").addEventListener("click", function () { taLoadVisitors(true); });
+    document.getElementById("st-visitors-refresh").addEventListener("click", function () { loadVisitors(true); });
+
     // «لا تحسب زياراتي» — يمنع تحميل عدّاد الزوّار من هذا الجهاز
-    var skipEl = document.getElementById("ta-skip-count");
-    function taSkipRead() { try { return localStorage.getItem("abusaad_skip_count") === "1"; } catch (e) { return false; } }
-    function taSkipPaint() {
-      var on = taSkipRead();
+    var skipEl = document.getElementById("st-skip");
+    function skipRead() { try { return localStorage.getItem("abusaad_skip_count") === "1"; } catch (e) { return false; } }
+    function skipPaint() {
+      var on = skipRead();
       skipEl.classList.toggle("on", on);
-      document.getElementById("ta-skip-s").textContent = on
+      skipEl.setAttribute("aria-checked", on ? "true" : "false");
+      document.getElementById("st-skip-s").textContent = on
         ? "هذا الجهاز مستثنى ✓ — الأرقام تعود لغيرك"
         : "استثنِ هذا الجهاز — فيصبح العدّاد لغيرك فقط";
     }
     skipEl.addEventListener("click", function () {
-      var on = !taSkipRead();
+      var on = !skipRead();
       try { on ? localStorage.setItem("abusaad_skip_count", "1") : localStorage.removeItem("abusaad_skip_count"); } catch (e) {}
-      taSkipPaint();
-      if (on) document.getElementById("ta-skip-s").textContent = "هذا الجهاز مستثنى ✓ — يسري من الفتحة القادمة";
+      skipPaint();
+      if (on) document.getElementById("st-skip-s").textContent = "هذا الجهاز مستثنى ✓ — يسري من الفتحة القادمة";
     });
-    taSkipPaint();
-    document.getElementById("ta-export").addEventListener("click", taExportBackup);
-    document.getElementById("ta-import-btn").addEventListener("click", function () { document.getElementById("ta-import-file").click(); });
-    document.getElementById("ta-import-file").addEventListener("change", function () {
-      if (this.files && this.files[0]) taImportBackup(this.files[0]);
-      this.value = "";
-    });
-    // الإضافة السريعة بفهم اللغة العربية
-    var qa = document.getElementById("ta-qa"), qaIn = document.getElementById("ta-qa-in");
-    qaIn.addEventListener("input", taQuickPreview);
-    qaIn.addEventListener("focus", function () { qa.classList.add("focus"); });
-    qaIn.addEventListener("blur", function () { setTimeout(function () { qa.classList.remove("focus"); }, 160); });
-    qaIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); taQuickAdd(); } });
-    document.getElementById("ta-qa-go").addEventListener("click", taQuickAdd);
-
-    // البحث
-    var sBox = document.getElementById("ta-search"), sIn = document.getElementById("ta-search-in");
-    document.getElementById("ta-search-btn").addEventListener("click", function () {
-      var on = !sBox.classList.contains("on");
-      sBox.classList.toggle("on", on);
-      if (on) sIn.focus();
-      else if (taQuery) { taQuery = ""; sIn.value = ""; taRenderHome(); }
-    });
-    sIn.addEventListener("input", function () { taQuery = sIn.value.trim(); taRenderHome(); });
-    document.getElementById("ta-search-clr").addEventListener("click", function () {
-      sIn.value = ""; taQuery = ""; sBox.classList.remove("on"); taRenderHome();
-    });
-    document.getElementById("ta-snack-x").addEventListener("click", taHideSnack);
-
-    if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (TA.theme === "auto") taApplyTheme(); }); } catch (e) {} }
-    var n = new Date(); taCalY = n.getFullYear(); taCalM = n.getMonth();
-    if (!TA.collapsed) TA.collapsed = {};
-    taApplyTheme(); taQuickPreview(); taRenderHome(); taSave();
-    setInterval(taCheckReminders, 30000); setTimeout(taCheckReminders, 4000);
-    // تدرّج آمن: إن تعذّر تحميل خط أيقونات Material Symbols نُخفي نص الأيقونات بدل ظهوره كنص إنجليزي
-    function taDetectIcons() {
-      var app = document.getElementById("tasks-app"); if (!app) return;
-      var p = document.createElement("span"); p.className = "msr"; p.textContent = "check";
-      p.style.cssText = "position:absolute;visibility:hidden;font-size:24px;top:-999px;right:-999px";
-      // لا بد أن تكون العيّنة داخل .ta كي تنطبق عليها أنماط ‎.ta .msr‎ وإلا قِيست بخط النص العادي
-      app.appendChild(p); var w = p.getBoundingClientRect().width; p.parentNode.removeChild(p);
-      app.classList.toggle("no-icons", w > 40); // الأيقونة ≈24px، النص «check» أعرض
-    }
-    try {
-      if (document.fonts && document.fonts.ready) Promise.resolve(document.fonts.ready).then(taDetectIcons);
-      setTimeout(taDetectIcons, 3500);
-    } catch (e) {}
+    skipEl.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); skipEl.click(); } });
+    skipPaint();
   }
+
   var QURAN_BOOKMARK_KEY = "abusaad_quran_bookmark_v1";
   var QURAN_BOOKMARKS_LIST_KEY = "abusaad_quran_bookmarks_list_v1";
   var QURAN_LAST_KEY = "abusaad_quran_last_v1";
@@ -2926,9 +1596,9 @@
     document.getElementById("quran-search").addEventListener("input", function(e) {
       var val = e.target.value.trim();
       if (!val) return;
-      var q = taNorm(val);
+      var q = arNorm(val);
       var found = QURAN_SURAHS.find(function(s) {
-        return String(s[0]) === q || taNorm(s[1]).indexOf(q) >= 0 || taNorm(s[1]).replace(/^ال/, "").indexOf(q) === 0;
+        return String(s[0]) === q || arNorm(s[1]).indexOf(q) >= 0 || arNorm(s[1]).replace(/^ال/, "").indexOf(q) === 0;
       });
       if (found) {
         goToSurah(found[0]);
@@ -3306,7 +1976,7 @@
   }
 
   // ---------- Init ----------
-  initTasksApp();
+  initSettings();
   initQuran();
   initTasbih();
   initPrayerTimes();
@@ -3326,9 +1996,6 @@
     renderAdhkar();
     renderTasbih();
     loadWeather();
-    var a = document.activeElement;
-    var typing = a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA");
-    if (!typing) taRenderCurrent();
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshLiveData(); });
   setInterval(function () { if (!document.hidden && fmt(new Date()) !== liveDay) refreshLiveData(); }, 60000);
@@ -3357,8 +2024,13 @@
   })();
 
   // ===== App version + what's-new (release notes) =====
-  var APP_VERSION = "5.7.1";
+  var APP_VERSION = "5.8.0";
   var RELEASES = [
+    { v: "5.8.0", date: "٢١ ديسمبر ٢٠٢٦", items: [
+      ["imp", "إزالة تطبيق المهام من اللوحة بالكامل بطلب المالك — بقي كوده محفوظًا في صفحة مستقلة tasks.html"],
+      ["new", "زر «⚙ الإعدادات» أسفل الصفحة: النسخة الاحتياطية وعدّاد الزوّار واستثناء جهازك من العدّ — كانت داخل تطبيق المهام فنُقلت حتى لا تضيع"],
+      ["imp", "تخفيف التحميل: لا خط أيقونات ولا خطوط إضافية كانت للمهام فقط"]
+    ]},
     { v: "5.7.1", date: "١٢ نوفمبر ٢٠٢٦", items: [
       ["imp", "زر ملء الشاشة في المصحف صار ظاهرًا دائمًا أعلى البطاقة بجانب سهم الأوامر، فلا تحتاج لفتح الشريط للوصول إليه"],
       ["imp", "ملء الشاشة على الآيفون صار يملأ طول الشاشة فعلًا بخط أكبر، وزر الخروج برمز مختلف (⤡) حتى لا يلتبس بزر إغلاق الكتاب ×، ولا يتداخل مع النوتش"]
@@ -3594,11 +2266,10 @@
       if (!reg || !navigator.onLine) return;
       try { var p = reg.update(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     }
-    /* لا نقطع على المستخدم ما يفعله: كتابة، نموذج مهمة مفتوح، أو تلاوة تعمل */
+    /* لا نقطع على المستخدم ما يفعله: كتابة أو تلاوة تعمل */
     function busy() {
       var a = document.activeElement;
       if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT")) return true;
-      if (taView === "ta-add") return true;
       var au = document.getElementById("quran-audio-player");
       return !!(au && !au.paused && !au.ended);
     }
