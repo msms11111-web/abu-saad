@@ -4,36 +4,38 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"أبو سعد" (Abu Saad) — a personal Arabic dashboard PWA: greeting card, wooden clock with Hijri/Gregorian date and live weather, next-prayer countdown, adhkar, a full tasks app (home / calendar / add / stats / settings), Quran reader with audio and tafsir, live TV links, tasbih counter. Static site, no build step, no dependencies, no test framework. The UI language is Arabic and the whole document is RTL (`dir="rtl"`).
+"أبو سعد" (Abu Saad) — a personal Arabic dashboard PWA: greeting card, wooden clock with Hijri/Gregorian date and live weather, next-prayer countdown, adhkar, Quran reader with audio and tafsir, live TV links, tasbih counter, and a small settings modal (backup / visitor count). There is no tasks app any more — see "Removed features" below. Static site, no build step, no dependencies, no test framework. The UI language is Arabic and the whole document is RTL (`dir="rtl"`).
 
 It is deployed on GitHub Pages at `https://msms11111-web.github.io/abu-saad/` and the owner uses it as an installed iPhone home-screen app.
 
 ## Structure
 
-Nearly everything lives in `index.html` (~3,700 lines), in three blocks:
+Nearly everything lives in `index.html` (~2,350 lines), in three blocks:
 
-- **CSS** (lines ~27–780): one `<style>` block, organized by section comments (`/* ADHKAR CARD */`, `/* ===== TASKS APP ===== */`, …).
-- **HTML** (lines ~780–1310): one card per feature, marked with comments (`<!-- HERO -->`, `<!-- PRAYER -->`, `<!-- TASKS -->`, `<!-- QURAN -->`, …). Each card is a `.card` div with an id (`#hero`, `#time`, `#prayer`, `#adhkar`, `#planner`, `#quran`, `#live`, `#tasbih`, `#about`, `#social-row`).
-- **JS** (lines ~1314–3657): a single IIFE in one `<script>` block, organized as `init*()`/`render*()` functions per feature (`initTasksApp`, `initQuran`, `initTasbih`, `initPrayerTimes`, `initAdhkar`, `loadWeather`). A second tiny `<script>` at the end conditionally loads the GoatCounter visitor counter.
+- **CSS** (lines ~27–530): one `<style>` block, organized by section comments (`/* ADHKAR CARD */`, `/* LIVE TV */`, `/* QURAN */`, …).
+- **HTML** (lines ~533–900): one card per feature, marked with comments (`<!-- HERO -->`, `<!-- PRAYER -->`, `<!-- QURAN -->`, …). Each card is a `.card` div with an id (`#hero`, `#time`, `#prayer`, `#adhkar`, `#quran`, `#live`, `#tasbih`, `#about`, `#social-row`).
+- **JS** (lines ~904–2344): a single IIFE in one `<script>` block, organized as `init*()`/`render*()` functions per feature (`initQuran`, `initTasbih`, `initPrayerTimes`, `initAdhkar`, `loadWeather`, `initSettings`). A second tiny `<script>` at the end conditionally loads the GoatCounter visitor counter.
 
 Other files:
 
 - `sw.js` — service worker. `manifest.json` — PWA manifest. `assets/` — icons + Quran cover.
 - `CHANGELOG.md` — Arabic, user-facing.
 - `.github/workflows/pages.yml` — deploys to GitHub Pages on every push to `main` (GitHub's built-in "pages build and deployment" runs alongside it). If a release does not show up on the live site, check the Actions runs for that commit before touching code; the workflow can be re-run with `workflow_dispatch`.
-- `game.html`, `gallery.html` — a word game and a photo gallery that were removed from the dashboard but kept as standalone pages for reuse elsewhere. They are not linked from `index.html`; don't delete them.
+- `game.html`, `gallery.html`, `tasks.html` — a word game, a photo gallery and the full tasks app, all removed from the dashboard but kept as standalone pages for reuse elsewhere. They are not linked from `index.html`; don't delete them, and don't wire them back in unless the owner asks. `tasks.html` is a verbatim copy of the last dashboard version (v5.7.1) plus a minimal page wrapper; it keeps its data under `abusaad_tasks_app_v1`.
 
-### The tasks app
+### Settings modal and removed features
 
-The `#planner` card hosts a self-contained app (`.ta` root, all functions and constants prefixed `ta`/`TA_`). State is one object `TA` persisted under `abusaad_tasks_app_v1`. Views are `<section class="ta-view">` elements switched by `taSwitch()`; `taRenderCurrent()` re-renders whichever is showing. Mutations that should be undoable go through `taAct(msg, fn)`, which snapshots the task list and offers "تراجع" in the snackbar. `taParseQuick()` is the Arabic natural-language parser behind the quick-add bar; `taNorm()` (strip diacritics, unify digits/alef/yaa/taa-marbuta) is reused for search across the site.
+The footer card (`#social-row`) has a "⚙ الإعدادات" chip that opens `#settings-modal` (same look as the what's-new modal). It holds the site-level tools that used to live inside the tasks app's settings page: **backup** (`exportBackup`/`importBackup` — every `abusaad_*` localStorage key in one JSON file), **visitor count** (GoatCounter's public `counter/TOTAL.json`), and the **"don't count my visits"** toggle (`abusaad_skip_count`). All wired in `initSettings()`.
 
-Icons are Material Symbols Rounded ligatures in `<span class="msr">`; `taDetectIcons()` hides them (`.no-icons`) if the font failed to load. The `.ta .msr` rule only applies inside `.ta`.
+`arNorm()` (strip diacritics, unify digits/alef/yaa/taa-marbuta) is the shared Arabic text normaliser; the Quran surah search uses it.
+
+The tasks app was removed in v5.8.0 at the owner's request, along with the game (v3.4.0) and the gallery (v3.6.0). The owner has asked to *keep the code* each time, so removals go to a standalone page rather than being deleted. The user's task data was deliberately **not** wiped: it stays in localStorage under `abusaad_tasks_app_v1`, is included in backups, and reappears if the tasks app is ever restored.
 
 ## Layout system
 
-The page is a CSS grid with named areas defined **three times** for three breakpoints (desktop 4-col, tablet 2-col ≤820px, mobile 1-col ≤520px) near the top of the CSS (`grid-template-areas`, around lines 45–56). Adding, removing, or reordering a card requires updating all three definitions plus the card's `grid-area`.
+The page is a CSS grid with named areas defined **three times** for three breakpoints (desktop 4-col, tablet 2-col ≤820px, mobile 1-col ≤520px) near the top of the CSS (`grid-template-areas`, around lines 43–56). Adding, removing, or reordering a card requires updating all three definitions plus the card's `grid-area`.
 
-Grid items default to `min-width:auto`, so a card whose content has a wide min-content (a horizontally scrolling chip row, a long unbreakable string) will stretch its column past the screen. `#planner` carries `min-width:0` for this reason — do the same for any new card with scrolling rows.
+Grid items default to `min-width:auto`, so a card whose content has a wide min-content (a horizontally scrolling chip row, a long unbreakable string) will stretch its column past the screen. Give any new card with scrolling rows `min-width:0` (the removed tasks card needed it).
 
 ## Versioning — always bump on user-visible changes
 
@@ -47,17 +49,17 @@ Also add a matching section to `CHANGELOG.md` (Arabic, categories **جديد / �
 
 ### How an installed app gets the update
 
-An iOS home-screen app resumes from memory instead of reloading, so it would sit on an old version for days. The self-update block at the end of the main script handles this: on every return to the app (`visibilitychange`) and hourly it calls `registration.update()`; when the new service worker takes control (`controllerchange`) the page reloads itself and shows "تم التحديث إلى الإصدار …". It never reloads while the user is typing, has the add-task form open, or is playing Quran audio — it shows a "تحديث الآن" button instead and applies on the next return. The service worker fetches the page with `cache: "no-store"` so the reload is not served from the browser's HTTP cache.
+An iOS home-screen app resumes from memory instead of reloading, so it would sit on an old version for days. The self-update block at the end of the main script handles this: on every return to the app (`visibilitychange`) and hourly it calls `registration.update()`; when the new service worker takes control (`controllerchange`) the page reloads itself and shows "تم التحديث إلى الإصدار …". It never reloads while the user is typing or is playing Quran audio — it shows a "تحديث الآن" button instead and applies on the next return. The service worker fetches the page with `cache: "no-store"` so the reload is not served from the browser's HTTP cache.
 
 ## Conventions
 
 - Commit messages, PR titles/bodies, and changelog entries are written in **Arabic**.
 - Work lands on `main` via PRs from `claude/*` branches.
 - Digits shown to the user are converted to Arabic-Indic numerals via the `toAr()` helper; `pad()` and `fmt()` (local `YYYY-MM-DD`) are the other shared helpers.
-- `localStorage` keys are prefixed `abusaad_` and versioned (e.g. `abusaad_tasks_app_v1`); bump the suffix when the stored shape changes. The settings backup exports/imports every `abusaad_*` key, so anything stored under that prefix is included automatically.
-- All persistence is `localStorage` only — there is no server and no sync. `abusaad_quran_cache_v1_*` (surah text) is the only large, re-downloadable data; `taSave()` evicts it if the quota is hit so the user's own data always saves.
-- Anything that depends on "today" must survive the app staying open across midnight: hook it into `refreshLiveData()` (runs on return to the app and on day change).
-- Fonts: Tajawal (UI), Amiri (Quran text), Aref Ruqaa / Cormorant / Space Mono (display), and Material Symbols Rounded (tasks-app icons), loaded from Google Fonts — the only external origin the service worker will cache.
+- `localStorage` keys are prefixed `abusaad_` and versioned (e.g. `abusaad_tasbih_v1`); bump the suffix when the stored shape changes. The settings backup exports/imports every `abusaad_*` key, so anything stored under that prefix is included automatically.
+- All persistence is `localStorage` only — there is no server and no sync. `abusaad_quran_cache_v1_*` (surah text) is the only large, re-downloadable data.
+- Anything that depends on "today" (adhkar morning/evening, prayer times, weather) must survive the app staying open across midnight: hook it into `refreshLiveData()` (runs on return to the app and on day change).
+- Fonts: Tajawal (UI), Amiri (Quran text), Aref Ruqaa / Cormorant / Space Mono (display), loaded from Google Fonts — the only external origin the service worker will cache.
 
 ## External services (all client-side fetch, no keys)
 
@@ -75,6 +77,8 @@ The service worker deliberately never caches these APIs; HTML is network-first, 
 
 No build, lint, or test commands — open `index.html` directly in a browser. The service worker registers only on `https:` and on `localhost`/`127.0.0.1`, so `file://` testing skips caching (what you want for UI work), while `python3 -m http.server` on localhost lets you exercise the service worker and the self-update flow.
 
-Verify visual changes by screenshotting the affected card with headless Chromium/Playwright at a mobile viewport (~390px wide — the owner uses it on a phone) and, where relevant, checking interactive states (the Quran card's collapsed vs. expanded controls, each tasks-app view, light and dark tasks themes). Measure element bounding boxes when a change is about spacing/alignment rather than eyeballing it, and check that nothing is wider than the viewport.
+Verify visual changes by screenshotting the affected card with headless Chromium/Playwright at a mobile viewport (~390px wide — the owner uses it on a phone) and, where relevant, checking interactive states (the Quran card's collapsed vs. expanded controls, the settings modal, adhkar next/previous). Measure element bounding boxes when a change is about spacing/alignment rather than eyeballing it, and check that nothing is wider than the viewport.
 
-Sandboxed environments usually cannot reach the external APIs or Google Fonts: mock the APIs with Playwright routes, and serve the fonts from a local copy if the screenshot needs real icons — without the icon font the tasks app correctly falls back to hiding its icons.
+Sandboxed environments usually cannot reach the external APIs or Google Fonts: mock the APIs with Playwright routes, and serve the Google Fonts CSS and font files from a local copy if the screenshot needs the real typefaces.
+
+After deleting a block of CSS or JS, diff the **selector set** and the **function/id lists** against the previous version: blocks are not always as contiguous as their comments suggest (v5.8.0 nearly lost the live-TV card's styles, which sat inside the tasks CSS block with no marker of their own).
