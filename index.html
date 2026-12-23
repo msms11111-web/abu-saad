@@ -466,8 +466,10 @@
   #tasbih .head { width:100%; text-align:center; }
   #tasbih .head .sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; color:#C9A96A; margin-top:2px; }
 
-  .tasbih-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
-  .tasbih-chip { background:rgba(237,233,224,0.06); border:1px solid rgba(201,169,106,0.25); color:#E4D4EC; padding:7px 16px; border-radius:20px; font-size:13px; cursor:pointer; user-select:none; transition:background .2s ease, border-color .2s ease; }
+  .tasbih-chips { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; width:100%; max-width:760px; }
+  @media (max-width:520px){ .tasbih-chips { grid-template-columns:repeat(3,1fr); } }
+  .tasbih-chip { background:rgba(237,233,224,0.06); border:1px solid rgba(201,169,106,0.25); color:#E4D4EC; padding:6px 8px; border-radius:14px; font-size:13px; cursor:pointer; user-select:none; transition:background .2s ease, border-color .2s ease;
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.5; min-height:48px; }
   .tasbih-chip:hover { border-color:#C9A96A; }
   .tasbih-chip.active { background:linear-gradient(155deg,#C9A96A,#A98243); color:#1A1917; font-weight:700; border-color:transparent; }
 
@@ -489,6 +491,7 @@
   .tasbih-target { font-size:11px; color:#C9A96A; margin-top:4px; }
   .tasbih-today { text-align:center; font-size:12.5px; color:#BFB3CC; min-height:18px; }
   .tasbih-today b { color:#E4C687; font-weight:700; }
+  .tasbih-today:empty { display:none; }
 
   .tasbih-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; }
   .tasbih-target-btns { display:flex; gap:6px; }
@@ -1636,9 +1639,9 @@
     { key: "tahlil", text: "لا إله إلا الله" },
     { key: "takbir", text: "الله أكبر" },
     { key: "hawqala", text: "لا حول ولا قوة إلا بالله" },
-    { key: "mulk", text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير" },
-    { key: "rabbi", text: "الله الله ربي لا أشرك به شيئًا" },
-    { key: "yunus", text: "لا إله إلا أنت سبحانك إني كنت من الظالمين" },
+    { key: "mulk", label: "له الملك وله الحمد", text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير" },
+    { key: "rabbi", label: "الله ربي", text: "الله الله ربي لا أشرك به شيئًا" },
+    { key: "yunus", label: "دعاء يونس", text: "لا إله إلا أنت سبحانك إني كنت من الظالمين" },
     { key: "hamm", label: "دعاء الهم والحزن", text: "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين، وغلبة الرجال" },
     { key: "hasanah", label: "ربنا آتنا", text: "اللهم آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار" },
     { key: "karb", label: "دعاء الكرب", text: "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش الكريم، لا إله إلا الله رب السماوات والأرض ورب العرش العظيم" },
@@ -1703,6 +1706,7 @@
       chip.className = "tasbih-chip";
       chip.setAttribute("data-key", p.key);
       chip.textContent = p.label || p.text;
+      chip.title = p.text;
       chip.addEventListener("click", function () {
         tasbihData.active = p.key;
         saveTasbihData();
@@ -2024,8 +2028,11 @@
   })();
 
   // ===== App version + what's-new (release notes) =====
-  var APP_VERSION = "5.8.0";
+  var APP_VERSION = "5.8.1";
   var RELEASES = [
+    { v: "5.8.1", date: "٢٣ ديسمبر ٢٠٢٦", items: [
+      ["imp", "ترتيب المسبحة: أزرار الأذكار في شبكة منتظمة متساوية بتسميات مختصرة للأذكار الطويلة (ويظهر النص كاملًا داخل العدّاد)، وحذف الفراغ الزائد أسفل الدائرة"]
+    ]},
     { v: "5.8.0", date: "٢١ ديسمبر ٢٠٢٦", items: [
       ["imp", "إزالة تطبيق المهام من اللوحة بالكامل بطلب المالك — بقي كوده محفوظًا في صفحة مستقلة tasks.html"],
       ["new", "زر «⚙ الإعدادات» أسفل الصفحة: النسخة الاحتياطية وعدّاد الزوّار واستثناء جهازك من العدّ — كانت داخل تطبيق المهام فنُقلت حتى لا تضيع"],
