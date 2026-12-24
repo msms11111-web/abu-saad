@@ -4,17 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"أبو سعد" (Abu Saad) — a personal Arabic dashboard PWA: greeting card, wooden clock with Hijri/Gregorian date and live weather, next-prayer countdown, adhkar, Quran reader with audio and tafsir, live TV links, tasbih counter, and a small settings modal (backup / visitor count). There is no tasks app any more — see "Removed features" below. Static site, no build step, no dependencies, no test framework. The UI language is Arabic and the whole document is RTL (`dir="rtl"`).
+"أبو سعد" (Abu Saad) — a personal Arabic dashboard PWA: greeting card, wooden clock with Hijri/Gregorian date and live weather, next-prayer countdown, morning/evening adhkar with counters, a Quran khatma (daily ward) planner, Quran reader with audio and tafsir, live TV links, tasbih counter, and a small settings modal (backup / visitor count). There is no tasks app any more — see "Removed features" below. Static site, no build step, no dependencies, no test framework. The UI language is Arabic and the whole document is RTL (`dir="rtl"`).
 
 It is deployed on GitHub Pages at `https://msms11111-web.github.io/abu-saad/` and the owner uses it as an installed iPhone home-screen app.
 
 ## Structure
 
-Nearly everything lives in `index.html` (~2,350 lines), in three blocks:
+Nearly everything lives in `index.html` (~2,650 lines), in three blocks:
 
-- **CSS** (lines ~27–530): one `<style>` block, organized by section comments (`/* ADHKAR CARD */`, `/* LIVE TV */`, `/* QURAN */`, …).
-- **HTML** (lines ~533–900): one card per feature, marked with comments (`<!-- HERO -->`, `<!-- PRAYER -->`, `<!-- QURAN -->`, …). Each card is a `.card` div with an id (`#hero`, `#time`, `#prayer`, `#adhkar`, `#quran`, `#live`, `#tasbih`, `#about`, `#social-row`).
-- **JS** (lines ~904–2344): a single IIFE in one `<script>` block, organized as `init*()`/`render*()` functions per feature (`initQuran`, `initTasbih`, `initPrayerTimes`, `initAdhkar`, `loadWeather`, `initSettings`). A second tiny `<script>` at the end conditionally loads the GoatCounter visitor counter.
+- **CSS** (lines ~27–575): one `<style>` block, organized by section comments (`/* ADHKAR CARD */`, `/* LIVE TV */`, `/* QURAN */`, …).
+- **HTML** (lines ~577–955): one card per feature, marked with comments (`<!-- HERO -->`, `<!-- PRAYER -->`, `<!-- QURAN -->`, …). Each card is a `.card` div with an id (`#hero`, `#time`, `#prayer`, `#adhkar`, `#khatma`, `#quran`, `#live`, `#tasbih`, `#about`, `#social-row`).
+- **JS** (lines ~957–2635): a single IIFE in one `<script>` block, organized as `init*()`/`render*()` functions per feature (`initQuran`, `initTasbih`, `initPrayerTimes`, `initAdhkar`, `renderKhatma`, `loadWeather`, `initSettings`). A second tiny `<script>` at the end conditionally loads the GoatCounter visitor counter.
 
 Other files:
 
@@ -22,6 +22,12 @@ Other files:
 - `CHANGELOG.md` — Arabic, user-facing.
 - `.github/workflows/pages.yml` — deploys to GitHub Pages on every push to `main` (GitHub's built-in "pages build and deployment" runs alongside it). If a release does not show up on the live site, check the Actions runs for that commit before touching code; the workflow can be re-run with `workflow_dispatch`.
 - `game.html`, `gallery.html`, `tasks.html` — a word game, a photo gallery and the full tasks app, all removed from the dashboard but kept as standalone pages for reuse elsewhere. They are not linked from `index.html`; don't delete them, and don't wire them back in unless the owner asks. `tasks.html` is a verbatim copy of the last dashboard version (v5.7.1) plus a minimal page wrapper; it keeps its data under `abusaad_tasks_app_v1`.
+
+### Adhkar and khatma
+
+`ADHKAR` is one list for both sessions (`t` text, `e` evening variant, `n` repetitions, `only` session, `h` title, `l` lead-in, `q` Quranic with `|` between ayahs). The wording is from Hisn al-Muslim and was checked letter by letter against independent datasets: **never edit or add religious text from memory — verify it against a source.** Quranic verses here use plain imla'i spelling on purpose; Uthmani marks lose letters when the Amiri font has not loaded. Progress lives in `abusaad_adhkar_v1`, keyed by session (`YYYY-MM-DD-m|e`; before 3am belongs to the previous evening).
+
+The khatma counts in Madani mushaf pages. `MUSHAF_DELTAS` holds the 604 page starts as ayah-number differences (classic Madani edition; the newest King Fahd edition differs on about 25 pages). `khToday()` fixes the day's ward once per day from what is left ÷ days left, capped at twice the normal pace. State: `abusaad_khatma_v1`.
 
 ### Settings modal and removed features
 
